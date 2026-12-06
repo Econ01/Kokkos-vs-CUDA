@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_phase": 4,
-  "next_milestone": "Validate Kokkos Serial and CUDA builds, execution, and the sm_89 architecture.",
+  "current_phase": 5,
+  "next_milestone": "Validate the JUBE workflow end to end with CUDA and Kokkos smoke targets.",
   "phases": [
     {
       "number": 0,
@@ -30,13 +30,13 @@
     {
       "number": 4,
       "name": "Kokkos Serial and CUDA",
-      "status": "in_progress",
-      "detail": "Kokkos architecture validation"
+      "status": "complete",
+      "detail": "[Serial and CUDA validation](docs/validation/phase-4-kokkos.md)"
     },
     {
       "number": 5,
       "name": "JUBE workflow",
-      "status": "not_started",
+      "status": "in_progress",
       "detail": "End-to-end dummy benchmark"
     },
     {

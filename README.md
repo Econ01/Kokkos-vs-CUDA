@@ -7,9 +7,9 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 ## Project progress
 
 <!-- PROGRESS_DASHBOARD:START -->
-**Current focus:** Phase 4 — Kokkos Serial and CUDA<br>
-**Next milestone:** Validate Kokkos Serial and CUDA builds, execution, and the sm_89 architecture.
-[![Project pipeline progress: Phase 4 — Kokkos Serial and CUDA is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
+**Current focus:** Phase 5 — JUBE workflow<br>
+**Next milestone:** Validate the JUBE workflow end to end with CUDA and Kokkos smoke targets.
+[![Project pipeline progress: Phase 5 — JUBE workflow is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
 
 
 **Status legend:** ✅ Complete · 🔄 In progress · ⬜ Not started · 🔒 Blocked · ⚠️ Needs attention
@@ -21,8 +21,8 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 | 1 | macOS host environment | ✅ Complete | [Kokkos evidence](docs/validation/phase-1-kokkos.md) and [JUBE evidence](docs/validation/phase-1-jube.md) |
 | 2 | Fedora base and NVIDIA driver | ✅ Complete | Fedora post-install setup |
 | 3 | CUDA and Nsight Compute | ✅ Complete | [CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md) |
-| 4 | Kokkos Serial and CUDA | 🔄 In progress | Kokkos architecture validation |
-| 5 | JUBE workflow | ⬜ Not started | End-to-end dummy benchmark |
+| 4 | Kokkos Serial and CUDA | ✅ Complete | [Serial and CUDA validation](docs/validation/phase-4-kokkos.md) |
+| 5 | JUBE workflow | 🔄 In progress | End-to-end dummy benchmark |
 | 6 | Pre-STREAM readiness gate | 🔒 Blocked | [Requires Phases 1–5](docs/PIPELINE.md#pre-stream-readiness-gate) |
 
 ### Kernel progress
@@ -51,7 +51,7 @@ Development runs directly on Fedora. When working from macOS, the machines synch
 
 ## Build scaffold
 
-Requirements are CMake 3.25 or newer, Ninja, and a C++20 compiler. The `macos-serial` preset downloads the pinned Kokkos 5.2.2 release through `FetchContent` and builds its Serial smoke test.
+Requirements are CMake 3.25 or newer, Ninja, and a C++20 compiler. Every preset uses the pinned Kokkos 5.2.2 release through `FetchContent`; the Serial presets build the host-only smoke test, while `fedora-cuda` builds Kokkos Serial/CUDA and native CUDA smoke tests.
 
 ```bash
 cmake --preset macos-serial
@@ -59,7 +59,7 @@ cmake --build --preset macos-serial
 ctest --preset macos-serial
 ```
 
-Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. The CUDA preset configures Kokkos for Ada 89 but remains unvalidated until the Fedora environment phases. No benchmark-kernel targets are present. Machine-specific overrides use an untracked `CMakeUserPresets.json`.
+Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. The Fedora presets are validated for their respective smoke configurations; Fedora CUDA uses CMake's CUDA language support with NVCC and targets Ada 89. No benchmark-kernel targets are present. Machine-specific overrides use an untracked `CMakeUserPresets.json`.
 
 ## Documentation
 

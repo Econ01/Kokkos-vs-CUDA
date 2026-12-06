@@ -6,7 +6,7 @@ This is the living checklist for the project. Work proceeds one kernel at a time
 
 - Validation evidence includes the date, command, result, and linked artifact.
 - **Stop gates** block dependent work until their requirements pass.
-- Current phase: **Phase 4, Kokkos Serial and CUDA validation**.
+- Current phase: **Phase 5, JUBE and shared benchmark-harness validation**.
 - Next kernel: **STREAM**, but only after the pre-STREAM readiness gate.
 
 ## Phase 0 — Repository and documentation foundation
@@ -110,16 +110,18 @@ Validation evidence: [native CUDA](validation/phase-3-cuda.md) and [Nsight Compu
 
 ## Phase 4 — Kokkos Serial and CUDA validation
 
-- [ ] Use the selected Kokkos archive and checksum from Phase 1; currently investigated candidate: 5.2.2.
-- [ ] Use C++20 and separate `macos-serial`, `fedora-serial`, and `fedora-cuda` builds.
-- [ ] Enable the Serial host backend explicitly.
-- [ ] Enable `Kokkos_ENABLE_CUDA=ON`, `Kokkos_ARCH_ADA89=ON`, CUDA architecture 89, and Release mode for Fedora CUDA.
-- [ ] Select and document the supported Kokkos CUDA compilation method; do not change it midway through comparisons.
-- [ ] Add a trivial Kokkos smoke program and print `Kokkos::print_configuration()`.
-- [ ] Verify the reported backends and architecture.
-- [ ] Validate a small parallel operation against a host reference.
-- [ ] Run initialization/finalization repeatedly to check stability.
-- [ ] Confirm identical Kokkos source release and checksum on macOS and Fedora.
+- [x] Use the selected Kokkos 5.2.2 archive and checksum from Phase 1.
+- [x] Use C++20 and separate `macos-serial`, `fedora-serial`, and `fedora-cuda` builds.
+- [x] Enable the Serial host backend explicitly.
+- [x] Enable `Kokkos_ENABLE_CUDA=ON`, `Kokkos_ARCH_ADA89=ON`, CUDA architecture 89, and Release mode for Fedora CUDA.
+- [x] Select and document the supported Kokkos CUDA compilation method; do not change it midway through comparisons.
+- [x] Add a trivial Kokkos smoke program and print `Kokkos::print_configuration()`.
+- [x] Verify the reported backends and architecture.
+- [x] Validate a small parallel operation against a host reference.
+- [x] Run initialization/finalization repeatedly in fresh processes to check stability.
+- [x] Confirm identical Kokkos source release and checksum on macOS and Fedora.
+
+Validation evidence: [Kokkos Serial and CUDA](validation/phase-4-kokkos.md), reusing the unchanged [macOS Phase 1 smoke source and archive](validation/phase-1-kokkos.md).
 
 **STOP GATE:** Kokkos CUDA must build, run, validate, and report the intended architecture.
 

@@ -1,7 +1,7 @@
 # macOS development environment
 
 **Validated:** 2026-11-07  
-**Role:** Host-only development and correctness smoke tests. No CUDA execution or authoritative GPU timing is performed on this system.
+**Role:** Secondary host-only development and correctness smoke tests. No CUDA execution or authoritative GPU timing is performed on this system.
 
 ## Build tools
 

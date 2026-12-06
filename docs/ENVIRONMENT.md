@@ -97,7 +97,7 @@ Every authoritative result group must reference an environment manifest. Store m
 ## Documentation to complete during setup
 
 - [x] macOS exact tool versions and smoke-test evidence ([record](environments/macos.md)).
-- [ ] Fedora OS, kernel, driver, CUDA, compiler, and compatibility evidence.
-- [ ] Kokkos version, checksum, backend configuration, and architecture evidence.
+- [x] Fedora OS, kernel, driver, CUDA, compiler, and compatibility evidence ([record](environments/fedora.md)).
+- [x] Kokkos version, checksum, backend configuration, and architecture evidence ([validation](validation/phase-4-kokkos.md)).
 - [x] JUBE source archive, checksum, Python lock file, and validation evidence ([evidence](validation/phase-1-jube.md)).
 - [ ] Frozen pre-STREAM manifests for macOS and Fedora.
