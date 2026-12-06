@@ -2,8 +2,8 @@
 
 ## Roles
 
-- **macOS:** host-only development, Kokkos Serial correctness tests, and JUBE smoke tests. Its timings are never authoritative GPU measurements.
-- **Fedora 45:** authoritative CUDA and Kokkos CUDA builds, Nsight Compute profiling, and JUBE performance runs.
+- **Fedora 45:** primary development system and the authoritative environment for CUDA and Kokkos CUDA builds, Nsight Compute profiling, and JUBE performance runs.
+- **macOS:** secondary host-only development, Kokkos Serial correctness tests, and JUBE smoke tests. Its timings are never authoritative GPU measurements.
 - **Target GPU:** RTX 4080 Laptop GPU with 12 GB VRAM and compute capability 8.9 (`sm_89`).
 
 ## Latest, then freeze

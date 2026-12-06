@@ -21,6 +21,9 @@ bench_run_*/
 jube-parse.log
 jube-debug.log
 
+# Nsight Compute reports can embed local paths; retain CSV/JSON exports
+*.ncu-rep
+
 # Other disposable run outputs
 run/
 

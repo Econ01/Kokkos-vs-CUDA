@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_phase": 3,
-  "next_milestone": "Validate native CUDA execution and Nsight Compute memory-traffic profiling.",
+  "current_phase": 4,
+  "next_milestone": "Validate Kokkos Serial and CUDA builds, execution, and the sm_89 architecture.",
   "phases": [
     {
       "number": 0,
@@ -24,13 +24,13 @@
     {
       "number": 3,
       "name": "CUDA and Nsight Compute",
-      "status": "in_progress",
-      "detail": "CUDA and profiler smoke tests"
+      "status": "complete",
+      "detail": "[CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md)"
     },
     {
       "number": 4,
       "name": "Kokkos Serial and CUDA",
-      "status": "not_started",
+      "status": "in_progress",
       "detail": "Kokkos architecture validation"
     },
     {

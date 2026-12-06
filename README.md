@@ -7,9 +7,9 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 ## Project progress
 
 <!-- PROGRESS_DASHBOARD:START -->
-**Current focus:** Phase 3 — CUDA and Nsight Compute<br>
-**Next milestone:** Validate native CUDA execution and Nsight Compute memory-traffic profiling.
-[![Project pipeline progress: Phase 3 — CUDA and Nsight Compute is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
+**Current focus:** Phase 4 — Kokkos Serial and CUDA<br>
+**Next milestone:** Validate Kokkos Serial and CUDA builds, execution, and the sm_89 architecture.
+[![Project pipeline progress: Phase 4 — Kokkos Serial and CUDA is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
 
 
 **Status legend:** ✅ Complete · 🔄 In progress · ⬜ Not started · 🔒 Blocked · ⚠️ Needs attention
@@ -20,8 +20,8 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 | 0 | Repository foundation | ✅ Complete | [Validation evidence](docs/validation/phase-0.md) |
 | 1 | macOS host environment | ✅ Complete | [Kokkos evidence](docs/validation/phase-1-kokkos.md) and [JUBE evidence](docs/validation/phase-1-jube.md) |
 | 2 | Fedora base and NVIDIA driver | ✅ Complete | Fedora post-install setup |
-| 3 | CUDA and Nsight Compute | 🔄 In progress | CUDA and profiler smoke tests |
-| 4 | Kokkos Serial and CUDA | ⬜ Not started | Kokkos architecture validation |
+| 3 | CUDA and Nsight Compute | ✅ Complete | [CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md) |
+| 4 | Kokkos Serial and CUDA | 🔄 In progress | Kokkos architecture validation |
 | 5 | JUBE workflow | ⬜ Not started | End-to-end dummy benchmark |
 | 6 | Pre-STREAM readiness gate | 🔒 Blocked | [Requires Phases 1–5](docs/PIPELINE.md#pre-stream-readiness-gate) |
 
@@ -43,11 +43,11 @@ The authoritative checklist is [docs/PIPELINE.md](docs/PIPELINE.md). No benchmar
 
 | System | Role |
 | --- | --- |
-| M4 MacBook Air | Editing, Git, Kokkos Serial correctness smoke tests, and JUBE smoke tests only |
-| Fedora 45 laptop | Authoritative CUDA/Kokkos builds, Nsight Compute profiling, JUBE benchmarks, and performance results |
+| Fedora 45 laptop | Primary development, authoritative CUDA/Kokkos builds, Nsight Compute profiling, JUBE benchmarks, and performance results |
+| M4 MacBook Air | Secondary host-only development, Kokkos Serial correctness smoke tests, and JUBE smoke tests only |
 | RTX 4080 Laptop GPU | 12 GB VRAM, compute capability 8.9 (`sm_89`) |
 
-The machines synchronize through Git and key-based SSH. macOS timings never enter GPU comparison tables.
+Development runs directly on Fedora. When working from macOS, the machines synchronize through Git and key-based SSH. macOS timings never enter GPU comparison tables.
 
 ## Build scaffold
 
@@ -67,6 +67,7 @@ Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. T
 - [Phase 0 validation evidence](docs/validation/phase-0.md)
 - [Environment and version policy](docs/ENVIRONMENT.md)
 - [Benchmarking and reporting protocol](docs/BENCHMARK_PROTOCOL.md)
+- [Nsight Compute profiling](docs/PROFILING.md)
 - [Fedora remote development](docs/REMOTE.md)
 - Kernel experiment cards:
   - [STREAM Triad](docs/kernels/stream.md)

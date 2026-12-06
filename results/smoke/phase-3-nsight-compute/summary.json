@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-06T14:30:57Z",
+  "target": "cuda_smoke",
+  "build_preset": "fedora-cuda",
+  "kernel": "kernel_write",
+  "source": {
+    "commit": "9b472233ff0531946d9ce8febf86b77a06bef59e",
+    "dirty": true
+  },
+  "tool": {
+    "name": "Nsight Compute",
+    "version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2026 NVIDIA Corporation\nVersion 2026.4.0.0 (build 39012641) (public-release)"
+  },
+  "commands": {
+    "profile": [
+      "ncu",
+      "--kernel-name",
+      "regex:^kernel_write$",
+      "--launch-count",
+      "1",
+      "--metrics",
+      "gpu__time_duration.sum,dram__bytes_read.sum,dram__bytes_write.sum",
+      "--disable-extra-suffixes",
+      "--print-metric-name",
+      "name",
+      "--print-units",
+      "base",
+      "--export",
+      "results/smoke/phase-3-nsight-compute/cuda_smoke.ncu-rep",
+      "--force-overwrite",
+      "build/fedora-cuda/smoke/cuda_smoke"
+    ],
+    "csv_export": [
+      "ncu",
+      "--import",
+      "results/smoke/phase-3-nsight-compute/cuda_smoke.ncu-rep",
+      "--page",
+      "details",
+      "--csv",
+      "--print-metric-name",
+      "name",
+      "--print-units",
+      "base"
+    ]
+  },
+  "metrics": {
+    "gpu__time_duration.sum": [
+      {
+        "kernel": "kernel_write(int *, int)",
+        "unit": "ns",
+        "value": "1,824"
+      }
+    ],
+    "dram__bytes_read.sum": [
+      {
+        "kernel": "kernel_write(int *, int)",
+        "unit": "byte",
+        "value": "2,944"
+      }
+    ],
+    "dram__bytes_write.sum": [
+      {
+        "kernel": "kernel_write(int *, int)",
+        "unit": "byte",
+        "value": "0"
+      }
+    ]
+  },
+  "artifacts": {
+    "report": {
+      "path": "results/smoke/phase-3-nsight-compute/cuda_smoke.ncu-rep",
+      "bytes": 33420,
+      "sha256": "f7495b80cc5ee03d748aa7097fd08ee10c74dd18f374e3e98643e9acf8ace104"
+    },
+    "csv": {
+      "path": "results/smoke/phase-3-nsight-compute/cuda_smoke.csv",
+      "bytes": 706,
+      "sha256": "15ebf8162108f5037658a0b9d1419ea4925dc4ba6496dc23f7ee1eb54105c8d6"
+    },
+    "profile_log": {
+      "path": "results/smoke/phase-3-nsight-compute/profile.log",
+      "bytes": 931,
+      "sha256": "ff72e6c6681bd70d0f114e0f7629d56c3ee91ae2d9e04eafa6a0a9d0a03785a6"
+    },
+    "export_log": {
+      "path": "results/smoke/phase-3-nsight-compute/export.log",
+      "bytes": 867,
+      "sha256": "e989c17d58ccdd25f3d3a94984950c5fba134ef304e398dde315f95e0d3d3897"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+$ ncu --import results/smoke/phase-3-nsight-compute/cuda_smoke.ncu-rep --page details --csv --print-metric-name name --print-units base
+Exit status: 0
+
+[stdout]
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","44068","cuda_smoke","127.0.0.1","kernel_write(int *, int)","1","7","(128, 1, 1)","(2, 1, 1)","0","8.9","Command line profiler metrics","dram__bytes_read.sum","byte","2,944"
+"0","44068","cuda_smoke","127.0.0.1","kernel_write(int *, int)","1","7","(128, 1, 1)","(2, 1, 1)","0","8.9","Command line profiler metrics","dram__bytes_write.sum","byte","0"
+"0","44068","cuda_smoke","127.0.0.1","kernel_write(int *, int)","1","7","(128, 1, 1)","(2, 1, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","ns","1,824"

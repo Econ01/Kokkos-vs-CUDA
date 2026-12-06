@@ -1,0 +1,18 @@
+$ ncu --kernel-name 'regex:^kernel_write$' --launch-count 1 --metrics gpu__time_duration.sum,dram__bytes_read.sum,dram__bytes_write.sum --disable-extra-suffixes --print-metric-name name --print-units base --export results/smoke/phase-3-nsight-compute/cuda_smoke.ncu-rep --force-overwrite build/fedora-cuda/smoke/cuda_smoke
+Exit status: 0
+
+[stdout]
+==PROF== Connected to process 44068 (<repository>/build/fedora-cuda/smoke/cuda_smoke)
+==PROF== Profiling "kernel_write": 0%....50%....100% - 1 pass
+Number of CUDA devices: 1
+CUDA device successfully set.
+Device Name: NVIDIA GeForce RTX 4080 Laptop GPU
+Total Global Memory: 11925 MB
+Compute Capability: 8.9
+Allocated device buffer.
+Kernel launched.
+CUDA device synchronized.
+Device memory copied to host successfully.
+Validated all 256 values successfully.
+==PROF== Disconnected from process 44068
+==PROF== Report: <repository>/results/smoke/phase-3-nsight-compute/cuda_smoke.ncu-rep

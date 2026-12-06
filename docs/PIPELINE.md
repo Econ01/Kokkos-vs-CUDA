@@ -6,7 +6,7 @@ This is the living checklist for the project. Work proceeds one kernel at a time
 
 - Validation evidence includes the date, command, result, and linked artifact.
 - **Stop gates** block dependent work until their requirements pass.
-- Current phase: **Phase 3, CUDA Toolkit and Nsight Compute**.
+- Current phase: **Phase 4, Kokkos Serial and CUDA validation**.
 - Next kernel: **STREAM**, but only after the pre-STREAM readiness gate.
 
 ## Phase 0 — Repository and documentation foundation
@@ -79,7 +79,7 @@ sudo dnf install \
 
 ### Toolkit installation
 
-- [x] Install the latest compatible `cuda-toolkit` package set and Nsight Compute; Nsight Systems is optional.launch scripts.
+- [x] Install the latest compatible `cuda-toolkit` package set and Nsight Compute; Nsight Systems is optional.
 - [x] Verify `nvcc`, `ncu`, GCC, and G++ versions and locations.
 - [x] If necessary, install a supported compatibility compiler and set `NVCC_CCBIN` consistently for both models.
 
@@ -93,16 +93,18 @@ sudo dnf install \
 - [x] Target only `sm_89`.
 - [x] Verify device detection, allocation, a trivial launch, synchronization, error checking, and cleanup.
 - [x] Build and run it directly before using JUBE.
-- [ ] ~~Optionally build an NVIDIA `deviceQuery`-style sample as an independent check.~~
+- [x] ~~Optional NVIDIA `deviceQuery`-style independent check; waived and not run.~~
 
 ### Nsight Compute gate
 
-- [ ] Profile the trivial CUDA program with `ncu`.
-- [ ] Confirm hardware-counter access.
-- [ ] Collect representative DRAM read/write metrics.
-- [ ] Save and reopen or export a small report.
-- [ ] Resolve counter-permission failures using NVIDIA's documented method; root profiling is not required.
-- [ ] Keep profiling separate from timing runs.
+- [x] Profile the trivial CUDA program with `ncu`.
+- [x] Confirm hardware-counter access.
+- [x] Collect representative DRAM read/write metrics.
+- [x] Save and reopen or export a small report.
+- [x] Resolve counter-permission failures using NVIDIA's documented method; root profiling is not required.
+- [x] Keep profiling separate from timing runs.
+
+Validation evidence: [native CUDA](validation/phase-3-cuda.md) and [Nsight Compute](validation/phase-3-nsight-compute.md).
 
 **STOP GATE:** Native CUDA execution and Nsight Compute metric collection must both work.
 
