@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-06T15:19:32Z",
+  "benchmark": "phase5_smoke",
+  "configuration": "benchmarks/jube/smoke.yaml",
+  "source": {
+    "commit": "26018ace44ec400017c25b2512cf43107c0f2e21",
+    "dirty": true
+  },
+  "validation": "passed",
+  "record_count": 2,
+  "implementations": [
+    "cuda",
+    "kokkos"
+  ],
+  "timing_scope": "whole_smoke_process",
+  "performance_results": false,
+  "artifacts": {
+    "raw/cuda.json": {
+      "path": "raw/cuda.json",
+      "bytes": 407,
+      "sha256": "9f61608db4e0429b55c2ea8c92f490bffc3c922216c316a6ec6cf091bc691d84"
+    },
+    "raw/kokkos.json": {
+      "path": "raw/kokkos.json",
+      "bytes": 407,
+      "sha256": "2bf631ce7be497db0cd6a3055280dbfe82c16c78bd3edd025f783c4821dd71ab"
+    },
+    "jube_results.csv": {
+      "path": "jube_results.csv",
+      "bytes": 597,
+      "sha256": "c565697fc9b02c9b3b7f70424bcefe81356783fa9a2204662f080d91fec66062"
+    },
+    "jube_results.txt": {
+      "path": "jube_results.txt",
+      "bytes": 1492,
+      "sha256": "40037fa06bb7159a7010c67029a4a96d6597badc23c7e412b3c414d396108046"
+    }
+  }
+}

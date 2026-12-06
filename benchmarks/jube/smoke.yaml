@@ -1,0 +1,87 @@
+name: phase5_smoke
+outpath: ../../run/jube-smoke
+comment: Dummy configure/build/execute/analyse workflow; process timings are not performance results
+
+parameterset:
+  - name: paths
+    parameter:
+      - name: project_root
+        mode: shell
+        _: 'printf %s "$(git -C "$jube_benchmark_home" rev-parse --show-toplevel)"'
+      - name: project_python
+        _: '$project_root/.venv/bin/python'
+  - name: implementations
+    parameter:
+      - {name: implementation, _: "kokkos,cuda"}
+      - name: expected_elements
+        mode: python
+        type: int
+        _: '257 if "$implementation" == "kokkos" else 256'
+
+patternset:
+  name: smoke_json_patterns
+  pattern:
+    - {name: schema_version_json, type: int, _: '"schema_version":$jube_pat_int'}
+    - {name: kernel_json, _: '"kernel":"([A-Za-z0-9_]+)"'}
+    - {name: implementation_json, _: '"implementation":"([A-Za-z0-9_]+)"'}
+    - {name: comparison_level_json, _: '"comparison_level":"([A-Za-z0-9_]+)"'}
+    - {name: variant_json, _: '"variant":"([A-Za-z0-9_]+)"'}
+    - {name: problem_size_json, type: int, _: '"problem_size":$jube_pat_int'}
+    - {name: problem_size_unit_json, _: '"problem_size_unit":"([A-Za-z0-9_]+)"'}
+    - {name: value_type_json, _: '"value_type":"([A-Za-z0-9_]+)"'}
+    - {name: validation_json, _: '"validation":([A-Za-z0-9_]+)'}
+    - {name: validated_elements_json, type: int, _: '"validated_elements":$jube_pat_int'}
+    - {name: source_revision_json, _: '"source_revision":"([A-Za-z0-9_]+)"'}
+    - {name: source_dirty_json, _: '"source_dirty":([A-Za-z0-9_]+)'}
+    - {name: process_wall_seconds_json, type: float, _: '"process_wall_seconds":$jube_pat_fp'}
+    - {name: process_wall_scope_json, _: '"process_wall_scope":"([A-Za-z0-9_]+)"'}
+    - {name: performance_result_json, _: '"performance_result":([A-Za-z0-9_]+)'}
+
+step:
+  - name: configure
+    use: paths
+    do: 'cd "$project_root" && cmake --preset fedora-cuda'
+  - name: build
+    depend: configure
+    use: paths
+    do: 'cd "$project_root" && cmake --build --preset fedora-cuda'
+  - name: execute
+    depend: build
+    use: [paths, implementations]
+    do:
+      stdout: record.json
+      _: >-
+        "$project_python" "$project_root/scripts/smoke_record.py"
+        --implementation "$implementation"
+        --output "$jube_benchmark_rundir/raw/$implementation.json"
+
+analyser:
+  name: smoke_analysis
+  use: smoke_json_patterns
+  analyse:
+    step: execute
+    file: record.json
+
+result:
+  use: smoke_analysis
+  table:
+    name: smoke_results
+    style: csv
+    sort: implementation_json
+    column:
+      - schema_version_json
+      - kernel_json
+      - implementation_json
+      - comparison_level_json
+      - variant_json
+      - problem_size_json
+      - problem_size_unit_json
+      - value_type_json
+      - validation_json
+      - validated_elements_json
+      - expected_elements
+      - source_revision_json
+      - source_dirty_json
+      - process_wall_seconds_json
+      - process_wall_scope_json
+      - performance_result_json

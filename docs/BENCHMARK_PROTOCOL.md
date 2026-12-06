@@ -125,7 +125,7 @@ Record unavoidable deviations and mark affected results for review rather than s
 
 ## 10. Output and retention
 
-The final output schema will be fixed in Phase 6 and tested through JUBE. Every record must identify at least:
+The final output schema will be fixed in Phase 6 and tested through JUBE. The Phase 5 smoke JSON/CSV schema is only a harness fixture: its `process_wall_seconds` field measures a whole smoke process and is never a substitute for raw kernel timings or a project performance result. Every final benchmark record must identify at least:
 
 - Schema version, kernel, implementation, comparison level, and variant.
 - Problem size or dataset, precision, iteration and batch counts.

@@ -7,9 +7,9 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 ## Project progress
 
 <!-- PROGRESS_DASHBOARD:START -->
-**Current focus:** Phase 5 — JUBE workflow<br>
-**Next milestone:** Validate the JUBE workflow end to end with CUDA and Kokkos smoke targets.
-[![Project pipeline progress: Phase 5 — JUBE workflow is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
+**Current focus:** Phase 6 — Pre-STREAM readiness gate<br>
+**Next milestone:** Finalize the benchmark protocol, freeze the Fedora environment, and authorize STREAM.
+[![Project pipeline progress: Phase 6 — Pre-STREAM readiness gate is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
 
 
 **Status legend:** ✅ Complete · 🔄 In progress · ⬜ Not started · 🔒 Blocked · ⚠️ Needs attention
@@ -22,8 +22,8 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 | 2 | Fedora base and NVIDIA driver | ✅ Complete | Fedora post-install setup |
 | 3 | CUDA and Nsight Compute | ✅ Complete | [CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md) |
 | 4 | Kokkos Serial and CUDA | ✅ Complete | [Serial and CUDA validation](docs/validation/phase-4-kokkos.md) |
-| 5 | JUBE workflow | 🔄 In progress | End-to-end dummy benchmark |
-| 6 | Pre-STREAM readiness gate | 🔒 Blocked | [Requires Phases 1–5](docs/PIPELINE.md#pre-stream-readiness-gate) |
+| 5 | JUBE workflow | ✅ Complete | [End-to-end smoke workflow](docs/validation/phase-5-jube.md) |
+| 6 | Pre-STREAM readiness gate | 🔄 In progress | Finalize protocol, schema, and Fedora environment freeze |
 
 ### Kernel progress
 
@@ -68,6 +68,7 @@ Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. T
 - [Environment and version policy](docs/ENVIRONMENT.md)
 - [Benchmarking and reporting protocol](docs/BENCHMARK_PROTOCOL.md)
 - [Nsight Compute profiling](docs/PROFILING.md)
+- [JUBE smoke workflow](benchmarks/jube/README.md)
 - [Fedora remote development](docs/REMOTE.md)
 - Kernel experiment cards:
   - [STREAM Triad](docs/kernels/stream.md)

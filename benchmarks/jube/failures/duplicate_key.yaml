@@ -1,0 +1,6 @@
+name: deliberate_duplicate_key
+outpath: ../../../run/jube-failures
+step:
+  name: duplicate_key
+  do: echo first
+  do: echo second

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_phase": 5,
-  "next_milestone": "Validate the JUBE workflow end to end with CUDA and Kokkos smoke targets.",
+  "current_phase": 6,
+  "next_milestone": "Finalize the benchmark protocol, freeze the Fedora environment, and authorize STREAM.",
   "phases": [
     {
       "number": 0,
@@ -36,14 +36,14 @@
     {
       "number": 5,
       "name": "JUBE workflow",
-      "status": "in_progress",
-      "detail": "End-to-end dummy benchmark"
+      "status": "complete",
+      "detail": "[End-to-end smoke workflow](docs/validation/phase-5-jube.md)"
     },
     {
       "number": 6,
       "name": "Pre-STREAM readiness gate",
-      "status": "blocked",
-      "detail": "[Requires Phases 1–5](docs/PIPELINE.md#pre-stream-readiness-gate)"
+      "status": "in_progress",
+      "detail": "Finalize protocol, schema, and Fedora environment freeze"
     }
   ],
   "kernels": [

@@ -6,7 +6,7 @@ This is the living checklist for the project. Work proceeds one kernel at a time
 
 - Validation evidence includes the date, command, result, and linked artifact.
 - **Stop gates** block dependent work until their requirements pass.
-- Current phase: **Phase 5, JUBE and shared benchmark-harness validation**.
+- Current phase: **Phase 6, freeze protocol and authorize STREAM**.
 - Next kernel: **STREAM**, but only after the pre-STREAM readiness gate.
 
 ## Phase 0 — Repository and documentation foundation
@@ -129,30 +129,32 @@ Validation evidence: [Kokkos Serial and CUDA](validation/phase-4-kokkos.md), reu
 
 ### Installation
 
-- [ ] Select the latest JUBE release; currently investigated candidate: 2.7.1.
-- [ ] Install an official pinned source archive in an isolated Python environment.
-- [ ] Install PyYAML and `ruamel.yaml`; verify SQLite if database output is used.
-- [ ] Record the source URL, checksum, and Python lock file.
-- [ ] Verify `jube --version` and command-line help.
+- [x] Select and pin JUBE 2.7.1.
+- [x] Install the official pinned source archive in an isolated Python environment.
+- [x] Install PyYAML and `ruamel.yaml`; SQLite is recorded, but database output is not used.
+- [x] Record the source URL, checksum, and Python lock file.
+- [x] Verify `jube --version` and command-line help.
 
 ### Functional tests
 
-- [ ] Run hello-world.
-- [ ] Run a parameter-space example.
-- [ ] Run a dependent compile-then-execute example.
-- [ ] Verify YAML schema validation.
-- [ ] Produce readable and CSV results through analysis.
-- [ ] Run a deliberate failure and verify that JUBE reports an error rather than valid-looking output.
-- [ ] Repeat non-GPU smoke tests on macOS and authoritative tests on Fedora.
+- [x] Run hello-world.
+- [x] Run a parameter-space example.
+- [x] Run a dependent compile-then-execute example.
+- [x] Verify project smoke-schema, duplicate-key, and JUBE YAML-parser validation.
+- [x] Produce readable and CSV results through analysis.
+- [x] Run a deliberate failure and verify that JUBE reports an error rather than valid-looking output.
+- [x] Run non-GPU JUBE functional tests and the authoritative dummy workflow on Fedora; retain Phase 1 macOS results as optional host-compatibility evidence.
 
 ### End-to-end dummy benchmark
 
-- [ ] Drive the existing CUDA and Kokkos smoke executables through one JUBE YAML configuration.
-- [ ] Include configure/build, execution, parsing, analysis, and CSV generation.
-- [ ] Emit stable machine-readable output with schema version, implementation, variant, size, validation, and source revision.
-- [ ] Verify every parsed field, type, and unit.
-- [ ] Verify that missing fields or nonzero exits fail the result gate.
-- [ ] Verify that compact raw timing output can be retained without retaining build artifacts.
+- [x] Drive the existing CUDA and Kokkos smoke executables through one JUBE YAML configuration.
+- [x] Include configure/build, execution, parsing, analysis, and CSV generation.
+- [x] Emit stable machine-readable output with schema version, implementation, variant, size, validation, and source revision.
+- [x] Verify every parsed field, type, and unit.
+- [x] Verify that missing fields or nonzero exits fail the result gate.
+- [x] Verify that compact raw process-wall-time output can be retained without retaining build artifacts; never treat it as kernel performance.
+
+Validation evidence: [JUBE and shared harness](validation/phase-5-jube.md) and [reproduction commands](../benchmarks/jube/README.md).
 
 **STOP GATE:** The dummy end-to-end JUBE workflow must complete successfully before benchmark-kernel implementation.
 
@@ -176,12 +178,12 @@ Validation evidence: [Kokkos Serial and CUDA](validation/phase-4-kokkos.md), reu
 - [ ] Native CUDA smoke passes.
 - [ ] Nsight Compute collects memory-traffic metrics.
 - [ ] Kokkos CUDA smoke passes on Ada 89.
-- [ ] Kokkos Serial smoke passes on macOS.
+- [ ] Kokkos Serial smoke passes on Fedora; macOS evidence remains optional host-compatibility evidence.
 - [ ] JUBE completes the dummy end-to-end workflow.
 - [ ] YAML validation and deliberate-failure tests pass.
 - [ ] Versions and compatibility workarounds are recorded and frozen.
 - [ ] Benchmark protocol and output schema are validated.
-- [ ] Key-based SSH and Git synchronization work.
+- [ ] Git revision and clean-source checks pass; key-based SSH is validated when remote development is used.
 - [ ] No unresolved environment errors remain.
 
 STREAM implementation begins when every readiness-gate item passes.

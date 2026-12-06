@@ -1,0 +1,5 @@
+name: deliberate_nonzero_exit
+outpath: ../../../run/jube-failures
+step:
+  name: deliberate_failure
+  do: exit 7

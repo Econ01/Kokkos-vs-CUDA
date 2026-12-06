@@ -48,10 +48,18 @@ Regular-user Nsight Compute counter access and the R610+ permission procedure ar
 
 The archive hash matches the official checksum and the [macOS record](macos.md). Backend, architecture, numerical, and repeated lifecycle validation are recorded in [Phase 4 evidence](../validation/phase-4-kokkos.md).
 
-## Project tools
+## Python and JUBE
 
-| Component | Version |
+| Component | Validated value |
 | --- | --- |
+| Environment | Repository-local `.venv` |
+| Python dependency lock | `requirements/fedora-lock.txt` |
 | JUBE | 2.7.1 |
+| JUBE source | https://apps.fz-juelich.de/jsc/jube/download.php?version=2.7.1 |
+| JUBE source SHA-256 | `fe8b505a8bf224d785df665af134a1e69063d34d1a7214700d8c7325fef9ecfc` |
+| PyYAML | 6.0.3 |
+| `ruamel.yaml` | 0.19.1 |
 
-These versions are recorded during setup but are not yet frozen. Freeze them only after the pre-STREAM readiness requirements pass; any subsequent environment change requires documentation and affected smoke-test revalidation.
+The lock file exactly matches `pip freeze`, and `pip check` reports no broken requirements. Functional examples, the end-to-end smoke workflow, deliberate failures, and result-schema checks are recorded in [Phase 5 evidence](../validation/phase-5-jube.md). Usage is documented in [benchmarks/jube/README.md](../../benchmarks/jube/README.md).
+
+These versions are recorded during setup but are not yet frozen. Freeze the authoritative Fedora environment only after the pre-STREAM readiness requirements pass; any subsequent environment change requires documentation and affected smoke-test revalidation.
