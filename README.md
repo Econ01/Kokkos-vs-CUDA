@@ -7,9 +7,9 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 ## Project progress
 
 <!-- PROGRESS_DASHBOARD:START -->
-**Current focus:** Phase 6 — Pre-STREAM readiness gate<br>
-**Next milestone:** Capture a clean-source Fedora manifest and complete the pre-STREAM readiness gate.
-[![Project pipeline progress: Phase 6 — Pre-STREAM readiness gate is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
+**Current focus:** Phase 7 — STREAM Triad<br>
+**Next milestone:** Implement and validate equivalent STREAM Triad baselines.
+[![Project pipeline progress: Phase 7 — STREAM Triad is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
 
 
 **Status legend:** ✅ Complete · 🔄 In progress · ⬜ Not started · 🔒 Blocked · ⚠️ Needs attention
@@ -23,13 +23,13 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 | 3 | CUDA and Nsight Compute | ✅ Complete | [CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md) |
 | 4 | Kokkos Serial and CUDA | ✅ Complete | [Serial and CUDA validation](docs/validation/phase-4-kokkos.md) |
 | 5 | JUBE workflow | ✅ Complete | [End-to-end smoke workflow](docs/validation/phase-5-jube.md) |
-| 6 | Pre-STREAM readiness gate | 🔄 In progress | Protocol/schema validated; clean Fedora environment freeze pending |
+| 6 | Pre-STREAM readiness gate | ✅ Complete | [Frozen environment and readiness](docs/validation/phase-6-readiness.md) |
 
 ### Kernel progress
 
 | Kernel | Baseline | Tuned | Analysis | Overall status |
 | --- | --- | --- | --- | --- |
-| STREAM Triad | 🔒 | 🔒 | 🔒 | Blocked by readiness gate |
+| STREAM Triad | 🔄 | ⬜ | ⬜ | Baseline phase active; pre-STREAM gate passed |
 | Seven-point stencil | ⬜ | ⬜ | ⬜ | Not started; follows STREAM |
 | CSR SpMV | ⬜ | ⬜ | ⬜ | Not started; follows stencil |
 

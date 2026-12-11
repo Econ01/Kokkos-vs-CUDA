@@ -1,6 +1,6 @@
 # Benchmarking and reporting protocol
 
-**Status:** Finalized protocol and schema in Phase 6. Authoritative use still requires the clean-source Fedora environment freeze and completed readiness gate.
+**Status:** Finalized protocol and schema; the pre-STREAM readiness gate passed on 2026-12-11. Each kernel phase must still freeze its own inputs, tolerances, and calibrated launch counts.
 
 ## 1. Comparison levels
 

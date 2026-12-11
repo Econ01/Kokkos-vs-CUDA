@@ -6,7 +6,7 @@ This is the living checklist for the project. Work proceeds one kernel at a time
 
 - Validation evidence includes the date, command, result, and linked artifact.
 - **Stop gates** block dependent work until their requirements pass.
-- Current phase: **Phase 6, freeze protocol and authorize STREAM**.
+- Current phase: **Phase 7, STREAM Triad**.
 - Next kernel: **STREAM**, but only after the pre-STREAM readiness gate.
 
 ## Phase 0 — Repository and documentation foundation
@@ -173,20 +173,20 @@ Validation evidence: [JUBE and shared harness](validation/phase-5-jube.md) and [
 - [x] Freeze `N = 4` evaluated variants and `P = 2` profiling runs per implementation for each kernel's Level 2 work.
 - [x] Establish AC-power, idle-GPU, no-suspend, environment-recording, and clean-source requirements.
 
-Checkpoint evidence: [protocol and synthetic schema validation](validation/phase-6-protocol.md). The clean-source Fedora freeze remains pending.
+Validation evidence: [protocol and synthetic schema validation](validation/phase-6-protocol.md) plus [clean-source Fedora freeze and final readiness](validation/phase-6-readiness.md).
 
 ### Pre-STREAM readiness gate
 
-- [ ] Native CUDA smoke passes.
-- [ ] Nsight Compute collects memory-traffic metrics.
-- [ ] Kokkos CUDA smoke passes on Ada 89.
-- [ ] Kokkos Serial smoke passes on Fedora; macOS evidence remains optional host-compatibility evidence.
-- [ ] JUBE completes the dummy end-to-end workflow.
-- [ ] YAML validation and deliberate-failure tests pass.
-- [ ] Versions and compatibility workarounds are recorded and frozen.
-- [ ] Benchmark protocol and output schema are validated.
-- [ ] Git revision and clean-source checks pass; key-based SSH is validated when remote development is used.
-- [ ] No unresolved environment errors remain.
+- [x] Native CUDA smoke passes.
+- [x] Nsight Compute collects memory-traffic metrics.
+- [x] Kokkos CUDA smoke passes on Ada 89.
+- [x] Kokkos Serial smoke passes on Fedora; macOS evidence remains optional host-compatibility evidence.
+- [x] JUBE completes the dummy end-to-end workflow.
+- [x] YAML validation and deliberate-failure tests pass.
+- [x] Versions and compatibility workarounds are recorded and frozen.
+- [x] Benchmark protocol and output schema are validated.
+- [x] Git revision and clean-source checks pass; key-based SSH is validated when remote development is used.
+- [x] No unresolved environment errors remain.
 
 STREAM implementation begins when every readiness-gate item passes.
 

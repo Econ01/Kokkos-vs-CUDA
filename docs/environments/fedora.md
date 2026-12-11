@@ -1,6 +1,6 @@
 # Fedora development environment
 
-**Validated:** 2026-12-06<br>
+**Validated:** 2026-12-11<br>
 **Role:** Primary development system and authoritative environment for CUDA and Kokkos CUDA builds, Nsight Compute profiling, JUBE benchmarks, and performance results.
 
 ## System and build tools
@@ -8,7 +8,7 @@
 | Component | Version |
 | --- | --- |
 | Fedora | 45 |
-| Kernel | `7.3.6-300.fc45.x86_64` |
+| Kernel | `7.3.8-300.fc45.x86_64` |
 | GCC and G++ | 16.2.1 20261029 (Red Hat 16.2.1-3) |
 | glibc | 2.44 |
 | CMake | 4.3.0 |
@@ -25,8 +25,10 @@
 | GPU | NVIDIA GeForce RTX 4080 Laptop GPU |
 | GPU memory reported by `nvidia-smi` | 12282 MiB |
 | Compute capability | 8.9 (`sm_89`) |
-| NVIDIA driver | 620.73.04 |
-| CUDA toolkit and NVCC | 13.5.37 |
+| NVIDIA driver | 620.73.04; RPM Fusion packages |
+| CUDA toolkit | 13.5.0 meta-package |
+| NVCC | 13.5.37 |
+| CUDA repository | NVIDIA `fedora44` repository, used on Fedora 45 as a documented compatibility choice |
 | NVCC host compiler | GNU 16.2.1; system default with `NVCC_CCBIN` unset |
 | Nsight Compute | 2026.4.0.0, build 39012641 |
 
@@ -54,6 +56,7 @@ The archive hash matches the official checksum and the [macOS record](macos.md).
 | --- | --- |
 | Environment | Repository-local `.venv` |
 | Python dependency lock | `requirements/fedora-lock.txt` |
+| Lock SHA-256 | `277f80c7c48a251b8935f60c40aeba69611a06d78c30da0b42f876ee4d844e41` |
 | JUBE | 2.7.1 |
 | JUBE source | https://apps.fz-juelich.de/jsc/jube/download.php?version=2.7.1 |
 | JUBE source SHA-256 | `fe8b505a8bf224d785df665af134a1e69063d34d1a7214700d8c7325fef9ecfc` |
@@ -62,4 +65,8 @@ The archive hash matches the official checksum and the [macOS record](macos.md).
 
 The lock file exactly matches `pip freeze`, and `pip check` reports no broken requirements. Functional examples, the end-to-end smoke workflow, deliberate failures, and result-schema checks are recorded in [Phase 5 evidence](../validation/phase-5-jube.md). Usage is documented in [benchmarks/jube/README.md](../../benchmarks/jube/README.md).
 
-These versions are recorded during setup but are not yet frozen. Freeze the authoritative Fedora environment only after the pre-STREAM readiness requirements pass; any subsequent environment change requires documentation and affected smoke-test revalidation.
+## Frozen pre-STREAM environment
+
+The authoritative environment was frozen on 2026-12-11 at clean commit `abba7fe3c56a2c6da811f4f369f2f391cb0aa567` in [results/environment/fedora-pre-stream.json](../../results/environment/fedora-pre-stream.json). Its SHA-256 is `836f143114d43f5a2e157658c530ed28892dae381c23e9aac6407b41c43fcca7`.
+
+The kernel update to 7.3.8 and the revalidated Nsight capability permissions are documented in [Phase 6 readiness evidence](../validation/phase-6-readiness.md). Stop routine OS, kernel, driver, CUDA, Kokkos, JUBE, and Python dependency updates. Any required environment change needs a new immutable manifest and affected smoke-test revalidation.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_phase": 6,
-  "next_milestone": "Capture a clean-source Fedora manifest and complete the pre-STREAM readiness gate.",
+  "current_phase": 7,
+  "next_milestone": "Implement and validate equivalent STREAM Triad baselines.",
   "phases": [
     {
       "number": 0,
@@ -42,18 +42,18 @@
     {
       "number": 6,
       "name": "Pre-STREAM readiness gate",
-      "status": "in_progress",
-      "detail": "Protocol/schema validated; clean Fedora environment freeze pending"
+      "status": "complete",
+      "detail": "[Frozen environment and readiness](docs/validation/phase-6-readiness.md)"
     }
   ],
   "kernels": [
     {
       "name": "STREAM Triad",
-      "status": "blocked",
-      "baseline": "blocked",
-      "tuned": "blocked",
-      "analysis": "blocked",
-      "detail": "Blocked by readiness gate"
+      "status": "in_progress",
+      "baseline": "in_progress",
+      "tuned": "not_started",
+      "analysis": "not_started",
+      "detail": "Baseline phase active; pre-STREAM gate passed"
     },
     {
       "name": "Seven-point stencil",

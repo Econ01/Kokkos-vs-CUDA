@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "manifest_status": "frozen",
+  "captured_at_utc": "2026-12-11T08:14:44Z",
+  "platform": {
+    "role": "fedora-cuda",
+    "os": "Fedora Linux 45",
+    "kernel": "7.3.8-300.fc45.x86_64",
+    "glibc": "2.44"
+  },
+  "source": {
+    "commit": "abba7fe3c56a2c6da811f4f369f2f391cb0aa567",
+    "dirty": false
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram": "12282 MiB",
+    "compute_capability": "8.9"
+  },
+  "nvidia": {
+    "driver": "620.73.04",
+    "cuda_toolkit": "13.5.0",
+    "nvcc": "13.5.37",
+    "installation_method": "NVIDIA official CUDA repository and RPM Fusion NVIDIA driver packages",
+    "repository_distribution": "fedora44"
+  },
+  "toolchain": {
+    "host_compiler": "GNU GCC/G++ 16.2.1 20261029 (Red Hat 16.2.1-3)",
+    "cmake": "4.3.0",
+    "generator": "Ninja",
+    "ninja": "1.13.2",
+    "nvcc_ccbin": ""
+  },
+  "kokkos": {
+    "version": "5.2.2",
+    "archive_url": "https://github.com/kokkos/kokkos/releases/download/5.2.2/kokkos-5.2.2.tar.gz",
+    "sha256": "d6557aaef39302282a15f9c770433d1fcdf4e961dfd6d9ed726b9d0d0f546b9f",
+    "backends": ["Serial", "CUDA"],
+    "cuda_architecture": "89",
+    "cuda_compilation_method": "Kokkos_ENABLE_COMPILE_AS_CMAKE_LANGUAGE=ON with NVCC 13.5.37"
+  },
+  "python": {
+    "version": "3.15.2",
+    "jube": "2.7.1",
+    "lock_file": "requirements/fedora-lock.txt",
+    "lock_sha256": "277f80c7c48a251b8935f60c40aeba69611a06d78c30da0b42f876ee4d844e41"
+  },
+  "build": {
+    "preset": "fedora-cuda",
+    "build_type": "Release",
+    "cxx_standard": 20,
+    "fast_math": false
+  },
+  "compatibility": {
+    "nvidia_qualified_os": false,
+    "notes": [
+      "Fedora 45 is not an NVIDIA-qualified OS for this CUDA 13.5 stack.",
+      "CUDA toolkit packages use NVIDIA's fedora44 repository on Fedora 45.",
+      "NVIDIA driver packages use RPM Fusion.",
+      "Nsight Compute 2026.4.0.0 build 39012641 was validated with the Fedora 44 toolkit compatibility stack.",
+      "Regular-user profiling uses R610+ capability permissions and was revalidated on 2026-12-11 after a runtime reset; recheck after reboot or driver reload."
+    ]
+  },
+  "benchmark_conditions": {
+    "ac_power": true,
+    "other_gpu_workloads": true,
+    "power_mode": "balanced (tuned); powerprofilesctl unavailable",
+    "notes": [
+      "AC0 reported online during capture.",
+      "One unrelated compute application was active; no performance measurement was taken.",
+      "Authoritative result groups require no other GPU workloads, no suspend, and a fresh run-specific condition record."
+    ]
+  }
+}

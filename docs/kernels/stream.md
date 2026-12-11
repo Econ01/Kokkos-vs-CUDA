@@ -1,6 +1,6 @@
 # STREAM Triad experiment card
 
-**Status:** Blocked by the pre-STREAM readiness gate in [../PIPELINE.md](../PIPELINE.md).
+**Status:** Baseline phase active after the 2026-12-11 readiness gate. No STREAM implementation or measurement has begun.
 
 ## Research role
 
