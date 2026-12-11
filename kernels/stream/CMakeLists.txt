@@ -1,0 +1,21 @@
+if(KVC_ENABLE_CUDA)
+    add_executable(
+        stream_cuda_baseline
+        cuda/cuda_baseline.cu
+    )
+
+    set_target_properties(
+        stream_cuda_baseline
+        PROPERTIES CUDA_ARCHITECTURES 89
+    )
+
+    add_test(
+        NAME stream_cuda_baseline
+        COMMAND stream_cuda_baseline
+    )
+
+    set_tests_properties(
+        stream_cuda_baseline
+        PROPERTIES LABELS "stream;cuda;correctness"
+    )
+endif()
