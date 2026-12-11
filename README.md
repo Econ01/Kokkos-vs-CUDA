@@ -8,7 +8,7 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 
 <!-- PROGRESS_DASHBOARD:START -->
 **Current focus:** Phase 7 — STREAM Triad<br>
-**Next milestone:** Implement and validate equivalent STREAM Triad baselines.
+**Next milestone:** Implement and validate the combined STREAM baseline measurement driver.
 [![Project pipeline progress: Phase 7 — STREAM Triad is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
 
 
@@ -29,7 +29,7 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 
 | Kernel | Baseline | Tuned | Analysis | Overall status |
 | --- | --- | --- | --- | --- |
-| STREAM Triad | 🔄 | ⬜ | ⬜ | Baseline phase active; pre-STREAM gate passed |
+| STREAM Triad | 🔄 | ⬜ | ⬜ | Equivalent baselines are correctness-tested; combined measurement driver in progress |
 | Seven-point stencil | ⬜ | ⬜ | ⬜ | Not started; follows STREAM |
 | CSR SpMV | ⬜ | ⬜ | ⬜ | Not started; follows stencil |
 
@@ -38,6 +38,8 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 <!-- PROGRESS_DASHBOARD:END -->
 
 The authoritative checklist is [docs/PIPELINE.md](docs/PIPELINE.md). No benchmark-kernel implementation begins until its pre-STREAM gate passes.
+
+> **Current environment caveat:** The intentional update to NVCC 13.5.79 and Nsight Compute 2026.4.1.0 is under revalidation, and an NVIDIA loaded-driver/userspace mismatch must be resolved. The original pre-STREAM manifest is historical evidence only for its recorded toolchain. Do not begin authoritative measurements until the [Phase 7 environment-transition checks](docs/validation/phase-7-stream-baseline.md) pass and a new manifest is captured.
 
 ## Execution model
 
@@ -59,7 +61,17 @@ cmake --build --preset macos-serial
 ctest --preset macos-serial
 ```
 
-Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. The Fedora presets are validated for their respective smoke configurations; Fedora CUDA uses CMake's CUDA language support with NVCC and targets Ada 89. No benchmark-kernel targets are present. Machine-specific overrides use an untracked `CMakeUserPresets.json`.
+Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. The Fedora presets are validated for their respective smoke configurations; Fedora CUDA uses CMake's CUDA language support with NVCC and targets Ada 89. Phase 7 adds the `stream_cuda_baseline` and `stream_kokkos_baseline` correctness targets plus the `stream_baseline_benchmark` combined-driver target under development. The driver currently checks joint CUDA/Kokkos lifecycle behavior only and produces no performance results. Machine-specific overrides use an untracked `CMakeUserPresets.json`.
+
+Build and run the STREAM small-input correctness targets with:
+
+```bash
+cmake --build --preset fedora-cuda \
+  --target stream_cuda_baseline stream_kokkos_baseline
+ctest --preset fedora-cuda --output-on-failure
+```
+
+The frozen inputs, tolerances, correctness evidence, and current environment-transition caveats are documented in the [STREAM experiment card](docs/kernels/stream.md).
 
 ## Documentation
 

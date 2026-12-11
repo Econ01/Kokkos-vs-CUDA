@@ -18,6 +18,21 @@ if(KVC_ENABLE_CUDA)
         stream_cuda_baseline
         PROPERTIES LABELS "stream;cuda;correctness"
     )
+
+    add_executable(
+    stream_baseline_benchmark
+    stream_benchmark.cu
+    )
+
+    target_link_libraries(
+        stream_baseline_benchmark
+        PRIVATE Kokkos::kokkos
+    )
+
+    set_target_properties(
+        stream_baseline_benchmark
+        PROPERTIES CUDA_ARCHITECTURES 89
+    )
 endif()
 
 add_executable(

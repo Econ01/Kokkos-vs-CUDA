@@ -95,9 +95,16 @@ Every authoritative result group must reference an environment manifest. Store m
 - Manifests exclude usernames, home-directory paths, IP addresses, SSH aliases, access tokens, and private keys.
 - Authoritative measurements require `source.dirty` to be `false`; dirty-tree runs are development-only.
 - Record the manifest's SHA-256 checksum alongside the associated result summary and the lock file's SHA-256 inside the manifest.
-- Use `manifest_status=frozen` for the clean-source pre-STREAM freeze, `run` for a result-group capture, and `fixture` only for synthetic tests.
-- Validate manifests with `python3 scripts/environment_manifest.py <path>`; add `--frozen` when checking the authoritative pre-STREAM freeze.
+- Use `manifest_status=frozen` for a clean-source environment freeze, `run` for a result-group capture, and `fixture` only for synthetic tests.
+- Validate manifests with `python3 scripts/environment_manifest.py <path>`; add `--frozen` when checking an authoritative environment freeze.
 - Manifests are immutable after a run; source or environment changes produce a new manifest.
+- `fedora-pre-stream.json` documents the original NVCC 13.5.37/Nsight Compute 2026.4.0.0 environment. It must not be used for results produced by the intentionally updated Phase 7 tools.
+
+## Phase 7 environment transition
+
+An intentional update to NVCC 13.5.79 and Nsight Compute 2026.4.1.0 is under revalidation. Development correctness checks have passed, but the current NVIDIA loaded-driver/userspace mismatch must be resolved and the affected smoke, STREAM correctness, JUBE, and profiling checks must be repeated before authoritative measurements. No accepted performance results from the old environment need to be repeated.
+
+See the [Fedora environment record](environments/fedora.md) and [Phase 7 transition evidence](validation/phase-7-stream-baseline.md). The original pre-STREAM manifest remains historical evidence; a new manifest is required for the updated environment.
 
 ## Documentation to complete during setup
 

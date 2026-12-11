@@ -7,7 +7,7 @@ This is the living checklist for the project. Work proceeds one kernel at a time
 - Validation evidence includes the date, command, result, and linked artifact.
 - **Stop gates** block dependent work until their requirements pass.
 - Current phase: **Phase 7, STREAM Triad**.
-- Next kernel: **STREAM**, but only after the pre-STREAM readiness gate.
+- Current work: equivalent baseline correctness is established; implement and validate the combined measurement driver before baseline timing.
 
 ## Phase 0 — Repository and documentation foundation
 
@@ -196,11 +196,13 @@ Use the [STREAM experiment card](kernels/stream.md).
 
 ### Baseline
 
-- [ ] Freeze operation, FP64 precision, alpha, initialization, sizes, and validation tolerance.
-- [ ] Implement equivalent one-thread-per-element baselines with identical inputs.
-- [ ] Keep allocation, initialization, transfers, and validation outside timed regions.
-- [ ] Validate small, odd-sized, and performance-sized inputs against a host reference.
-- [ ] Check all CUDA errors and Kokkos finalization paths.
+- [x] Freeze operation, FP64 precision, alpha, initialization, sizes, and validation tolerance.
+- [x] Implement equivalent one-thread-per-element baselines with identical inputs.
+- [ ] Keep allocation, initialization, transfers, and validation outside timed regions in the combined benchmark driver.
+- [x] Validate small, odd-sized, and performance-sized inputs against a host reference; repeat the performance-sized checks after the intentional Phase 7 CUDA update.
+- [x] Check all CUDA errors and Kokkos finalization paths in the correctness programs.
+
+Correctness evidence and the pending environment-transition checks are recorded in [Phase 7 STREAM baseline validation](validation/phase-7-stream-baseline.md). No performance measurement has been accepted.
 
 ### Measurements and tuning
 

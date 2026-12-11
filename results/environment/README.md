@@ -21,3 +21,9 @@ The manifest is immutable. OS, kernel, driver, CUDA, Kokkos, JUBE, Python, or de
 The capture records actual conditions: AC power was online, the tuned profile was balanced, and one unrelated GPU compute application was active. No performance measurement was taken. These conditions do not authorize a benchmark run. Every authoritative result group must freshly verify AC power, no other GPU workloads, no suspend interruption, clean source, and relevant clocks/temperature/workload observations.
 
 Regular-user Nsight Compute access was revalidated after a runtime permission reset. Recheck the documented NVIDIA capability permissions after every driver reload or reboot before profiling.
+
+## Phase 7 environment transition
+
+The owner intentionally updated the CUDA environment after starting STREAM baseline correctness work. The current tools include NVCC 13.5.79 and Nsight Compute 2026.4.1.0. The frozen manifest above remains valid only as historical evidence for the original pre-STREAM environment and must not accompany measurements produced by the updated tools.
+
+The current NVIDIA loaded-driver/userspace mismatch and pending revalidation are documented in [Phase 7 STREAM baseline and environment-transition evidence](../../docs/validation/phase-7-stream-baseline.md). Resolve that mismatch, repeat all affected checks, and capture a new immutable manifest at a clean source revision before authoritative measurement. No prior performance results require repetition because none have been accepted.

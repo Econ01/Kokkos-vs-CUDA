@@ -1,6 +1,8 @@
 # Fedora development environment
 
-**Validated:** 2026-12-11<br>
+**Validated pre-STREAM snapshot:** 2026-12-11<br>
+**Last updated:** 2026-12-11<br>
+**Current status:** An intentional Phase 7 CUDA update is under revalidation and is not yet authorized for authoritative measurements.<br>
 **Role:** Primary development system and authoritative environment for CUDA and Kokkos CUDA builds, Nsight Compute profiling, JUBE benchmarks, and performance results.
 
 ## System and build tools
@@ -20,19 +22,19 @@
 
 ## NVIDIA and CUDA
 
-| Component | Validated value |
+| Component | Current or frozen value |
 | --- | --- |
 | GPU | NVIDIA GeForce RTX 4080 Laptop GPU |
-| GPU memory reported by `nvidia-smi` | 12282 MiB |
+| GPU memory in the frozen pre-STREAM record | 12282 MiB |
 | Compute capability | 8.9 (`sm_89`) |
-| NVIDIA driver | 620.73.04; RPM Fusion packages |
-| CUDA toolkit | 13.5.0 meta-package |
-| NVCC | 13.5.37 |
+| NVIDIA driver | Frozen record: 620.73.04; current NVML userspace reports 620.85 and a loaded-driver/library mismatch that must be resolved |
+| CUDA toolkit | Intentionally updated within CUDA 13.5; exact updated package set must be recorded during revalidation |
+| NVCC | 13.5.79, updated intentionally from 13.5.37 |
 | CUDA repository | NVIDIA `fedora44` repository, used on Fedora 45 as a documented compatibility choice |
 | NVCC host compiler | GNU 16.2.1; system default with `NVCC_CCBIN` unset |
-| Nsight Compute | 2026.4.0.0, build 39012641 |
+| Nsight Compute | 2026.4.1.0, build 39427039, updated from 2026.4.0.0 build 39012641; profiling revalidation is pending |
 
-Regular-user Nsight Compute counter access and the R610+ permission procedure are documented in [PROFILING.md](../PROFILING.md).
+Regular-user Nsight Compute counter access and the R610+ permission procedure are documented in [PROFILING.md](../PROFILING.md). Recheck both normal GPU operation and counter access after resolving the driver state. The current `nvidia-smi` failure and remaining checks are recorded in [Phase 7 STREAM baseline and environment-transition evidence](../validation/phase-7-stream-baseline.md).
 
 ## Kokkos
 
@@ -65,8 +67,10 @@ The archive hash matches the official checksum and the [macOS record](macos.md).
 
 The lock file exactly matches `pip freeze`, and `pip check` reports no broken requirements. Functional examples, the end-to-end smoke workflow, deliberate failures, and result-schema checks are recorded in [Phase 5 evidence](../validation/phase-5-jube.md). Usage is documented in [benchmarks/jube/README.md](../../benchmarks/jube/README.md).
 
-## Frozen pre-STREAM environment
+## Historical pre-STREAM freeze and Phase 7 update
 
-The authoritative environment was frozen on 2026-12-11 at clean commit `abba7fe3c56a2c6da811f4f369f2f391cb0aa567` in [results/environment/fedora-pre-stream.json](../../results/environment/fedora-pre-stream.json). Its SHA-256 is `836f143114d43f5a2e157658c530ed28892dae381c23e9aac6407b41c43fcca7`.
+The pre-STREAM environment was frozen on 2026-12-11 at clean commit `abba7fe3c56a2c6da811f4f369f2f391cb0aa567` in [results/environment/fedora-pre-stream.json](../../results/environment/fedora-pre-stream.json). Its SHA-256 is `836f143114d43f5a2e157658c530ed28892dae381c23e9aac6407b41c43fcca7`. The kernel update to 7.3.8 and the revalidated Nsight capability permissions are documented in [Phase 6 readiness evidence](../validation/phase-6-readiness.md).
 
-The kernel update to 7.3.8 and the revalidated Nsight capability permissions are documented in [Phase 6 readiness evidence](../validation/phase-6-readiness.md). Stop routine OS, kernel, driver, CUDA, Kokkos, JUBE, and Python dependency updates. Any required environment change needs a new immutable manifest and affected smoke-test revalidation.
+That manifest remains immutable historical evidence, but its NVCC 13.5.37 and Nsight Compute 2026.4.0.0 entries no longer describe the intentionally updated tools. Do not use it for new measurements made with NVCC 13.5.79 or Nsight Compute 2026.4.1.0. Resolve the current NVIDIA driver/library mismatch, complete the affected smoke and STREAM correctness checks, and capture a new immutable manifest at a clean source revision before authoritative measurement. No prior performance results need repetition because none have been accepted.
+
+After this declared transition, stop routine OS, kernel, driver, CUDA, Kokkos, JUBE, and Python dependency updates again. Any later environment change requires another manifest and affected-test revalidation.

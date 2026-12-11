@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_phase": 7,
-  "next_milestone": "Implement and validate equivalent STREAM Triad baselines.",
+  "next_milestone": "Implement and validate the combined STREAM baseline measurement driver.",
   "phases": [
     {
       "number": 0,
@@ -53,7 +53,7 @@
       "baseline": "in_progress",
       "tuned": "not_started",
       "analysis": "not_started",
-      "detail": "Baseline phase active; pre-STREAM gate passed"
+      "detail": "Equivalent baselines are correctness-tested; combined measurement driver in progress"
     },
     {
       "name": "Seven-point stencil",
