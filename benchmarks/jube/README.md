@@ -72,3 +72,19 @@ These commands are expected to fail:
 The final command deliberately executes `exit 7`. It must produce a JUBE error and no accepted raw record or result table.
 
 See [Phase 5 validation evidence](../../docs/validation/phase-5-jube.md) for the validated run and retained artifacts.
+
+## Production-schema fixtures
+
+`schema.yaml` emits and analyzes synthetic STREAM, stencil, and SpMV records without executing a benchmark kernel. It validates the Phase 6 raw-batch JSON/CSV schema and produces summary JSON/CSV fixtures. Every record has `record_type=fixture`; these values are not performance results.
+
+```bash
+.venv/bin/jube run -e --hide-animation \
+  -o run/jube-schema/example \
+  benchmarks/jube/schema.yaml
+.venv/bin/jube result run/jube-schema/example --id 0 -a -s pretty
+.venv/bin/jube result run/jube-schema/example --id 0 -a -s csv
+.venv/bin/python scripts/benchmark_schema.py validate-run \
+  run/jube-schema/example/000000
+```
+
+See [Benchmark output schema](../../docs/BENCHMARK_SCHEMA.md) for exact fields, types, units, ABBA rules, and authoritative validation.

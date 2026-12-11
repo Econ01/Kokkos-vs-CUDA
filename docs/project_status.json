@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_phase": 6,
-  "next_milestone": "Finalize the benchmark protocol, freeze the Fedora environment, and authorize STREAM.",
+  "next_milestone": "Capture a clean-source Fedora manifest and complete the pre-STREAM readiness gate.",
   "phases": [
     {
       "number": 0,
@@ -43,7 +43,7 @@
       "number": 6,
       "name": "Pre-STREAM readiness gate",
       "status": "in_progress",
-      "detail": "Finalize protocol, schema, and Fedora environment freeze"
+      "detail": "Protocol/schema validated; clean Fedora environment freeze pending"
     }
   ],
   "kernels": [

@@ -1,6 +1,6 @@
 # Benchmarking and reporting protocol
 
-**Status:** Working protocol. It must be finalized and validated through the dummy JUBE workflow in Phase 6 before STREAM begins.
+**Status:** Finalized protocol and schema in Phase 6. Authoritative use still requires the clean-source Fedora environment freeze and completed readiness gate.
 
 ## 1. Comparison levels
 
@@ -22,11 +22,11 @@ Do not use fast-math or model-specific cleverness in only one baseline.
 
 Before tuning each kernel, freeze:
 
-- Maximum variants per implementation: `N = ___`.
-- Maximum profiling runs per implementation: `P = ___`.
+- Maximum evaluated optimization variants per implementation, per kernel: **`N = 4`** beyond baseline.
+- Maximum Nsight Compute profiling runs per implementation, per kernel: **`P = 2`**.
 - The primary selection metric and acceptance criteria.
 
-Both implementations receive the same `N` and `P`. Record accepted and rejected variants. A variant includes a documented hypothesis, source change, correctness evidence, measurement evidence, and decision.
+Both implementations receive the same `N` and `P` for each kernel. Every evaluated optimization source or configuration counts toward `N`, including rejected variants. Selecting an already evaluated variant as final does not create another variant. One `ncu` invocation counts as one profiling run regardless of its metric count or internal replay passes. Record accepted and rejected variants. A variant includes a documented hypothesis, source change, correctness evidence, measurement evidence, and decision. Phase 3 profiler smoke validation does not consume a kernel's profiling budget.
 
 ## 2. Builds and source state
 
@@ -47,26 +47,50 @@ Exclude from timed kernel regions:
 - Numerical validation.
 - Result-file output and other host-side reporting.
 
-For short kernels:
+Use the same C++ `std::chrono::steady_clock` implementation for both programming models. The primary timing sequence for every measured batch is:
 
-1. Complete warm-up launches before measurement.
-2. Synchronize before each measured batch.
-3. Time a documented number of launches.
-4. Synchronize after the batch.
-5. Preserve the raw batch duration and launch count; derive per-launch time only during analysis.
+1. Synchronize the device with `cudaDeviceSynchronize()` for CUDA or `Kokkos::fence()` for Kokkos.
+2. Record the host monotonic start time.
+3. Execute the frozen number of kernel launches.
+4. Synchronize again with the same model-specific operation.
+5. Record the host monotonic stop time and preserve `batch_seconds = stop - start` plus the launch count.
 
-Use CUDA events/error checks and explicit Kokkos fences as appropriate. Keep synchronization semantics equivalent.
+This common host timing includes launch and synchronization overhead consistently and avoids comparing CUDA-event durations with a different Kokkos timer implementation. CUDA events may be collected as optional diagnostics, but not as the primary comparison. The schema identifier for this method is `steady_clock_device_synchronized`.
 
-## 4. Iterations and ordering
+Derive per-launch seconds only during analysis:
 
-- Initial warm-up count: **10**, adjustable only with a documented calibration reason.
-- Measured iterations: **at least 30** per configuration, with batching for short kernels.
-- Calibrate batch duration before authoritative runs and freeze it for both implementations of a configuration.
-- Interleave Kokkos and CUDA rather than measuring one implementation entirely before the other.
-- Use ABBA ordering where practical to reduce systematic thermal or time drift.
+```text
+per_launch_seconds = median_batch_seconds / batch_launches
+```
+
+The Phase 5 `process_wall_seconds` smoke field has a different scope and is never valid as a production kernel timing.
+
+## 4. Iterations, calibration, and ordering
+
+- Use **10 warm-up launches** per implementation.
+- Retain **at least 30 measured batches per implementation** for every configuration. Use an equal, even batch count for the pair.
 - Do not profile during timing runs.
 
-Any protocol adjustment after baseline measurement requires both implementations to be rerun under the adjusted protocol.
+### Batch calibration procedure
+
+Actual launch counts can be determined only after a kernel implementation exists. Freeze this procedure in Phase 6, then apply it separately to every baseline or tuned configuration before its authoritative measurement:
+
+1. Complete correctness validation and warm-up.
+2. Run five interleaved single-launch pilot batches per implementation. These are development-only and never enter accepted results.
+3. Compute `t_cuda` and `t_kokkos` as the median pilot durations in seconds, then set `t_reference = max(t_cuda, t_kokkos)`.
+4. Select a common launch count `L = min(10000, max(1, ceil(0.010 / t_reference)))`, targeting approximately 10 ms per batch using the slower implementation. Kernels already at or above the target use `L = 1`.
+5. Freeze and record the same `L` for both implementations before measured runs. Record the pilot evidence and any cap activation.
+6. Do not recalibrate selectively after seeing accepted results. If calibration changes, rerun both implementations under the revised protocol.
+
+### ABBA ordering
+
+Use `A = Kokkos` and `B = CUDA` in repeated `A B B A` blocks. One block retains two batches per implementation; fifteen blocks provide thirty per implementation. Record for every raw batch:
+
+- `sequence_index`: zero-based position within the run.
+- `abba_block = floor(sequence_index / 4)`.
+- `abba_position = sequence_index % 4`.
+
+The raw-record validator checks complete ABBA blocks, implementation assignment, sequence order, and equal batch launch counts. Any protocol adjustment after baseline measurement requires both implementations to be rerun under the adjusted protocol.
 
 ## 5. Validation
 
@@ -83,10 +107,10 @@ Kernel-specific requirements are documented under [kernels/](kernels/).
 Retain raw measured times and report:
 
 - Median runtime.
-- Interquartile range (IQR).
+- Interquartile range (IQR), computed from inclusive linear quartiles of raw batch durations.
 - Minimum and maximum as diagnostic information, not as the sole selection statistic.
 - Derived bandwidth, MLUP/s, or GFLOP/s as appropriate.
-- Runtime ratio and relative Kokkos performance:
+- Runtime ratio `R = t_Kokkos / t_CUDA`, using the median per-launch durations, and relative Kokkos performance:
 
 \[
 E_{\mathrm{Kokkos}} = \frac{t_{\mathrm{CUDA}}}{t_{\mathrm{Kokkos}}}
@@ -125,7 +149,7 @@ Record unavoidable deviations and mark affected results for review rather than s
 
 ## 10. Output and retention
 
-The final output schema will be fixed in Phase 6 and tested through JUBE. The Phase 5 smoke JSON/CSV schema is only a harness fixture: its `process_wall_seconds` field measures a whole smoke process and is never a substitute for raw kernel timings or a project performance result. Every final benchmark record must identify at least:
+The production output schema is versioned in [BENCHMARK_SCHEMA.md](BENCHMARK_SCHEMA.md) and tested through JUBE with synthetic `record_type=fixture` data. Raw batch JSONL and JUBE CSV retain measurements; summary JSON and CSV retain statistics and derived metrics. The Phase 5 smoke JSON/CSV schema remains a harness fixture: its `process_wall_seconds` field measures a whole smoke process and is never a substitute for raw kernel timings or a project performance result. Every final benchmark record must identify at least:
 
 - Schema version, kernel, implementation, comparison level, and variant.
 - Problem size or dataset, precision, iteration and batch counts.

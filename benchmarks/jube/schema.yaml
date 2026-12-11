@@ -1,0 +1,100 @@
+name: phase6_schema
+outpath: ../../run/jube-schema
+comment: Synthetic raw-batch schema validation; no kernel or performance measurement
+
+parameterset:
+  - name: paths
+    parameter:
+      - name: project_root
+        mode: shell
+        _: 'printf %s "$(git -C "$jube_benchmark_home" rev-parse --show-toplevel)"'
+      - name: project_python
+        _: '$project_root/.venv/bin/python'
+  - name: fixture_indices
+    parameter:
+      - {name: fixture_index, type: int, _: "0,1,2,3,4,5,6,7,8,9,10,11"}
+
+patternset:
+  name: raw_batch_json_patterns
+  pattern:
+    - {name: schema_version_json, type: int, _: '"schema_version":$jube_pat_int'}
+    - {name: record_type_json, _: '"record_type":"([A-Za-z0-9_./-]+)"'}
+    - {name: run_id_json, _: '"run_id":"([A-Za-z0-9_./-]+)"'}
+    - {name: kernel_json, _: '"kernel":"([A-Za-z0-9_./-]+)"'}
+    - {name: implementation_json, _: '"implementation":"([A-Za-z0-9_./-]+)"'}
+    - {name: comparison_level_json, _: '"comparison_level":"([A-Za-z0-9_./-]+)"'}
+    - {name: variant_id_json, _: '"variant_id":"([A-Za-z0-9_./-]+)"'}
+    - {name: input_id_json, _: '"input_id":"([A-Za-z0-9_./-]+)"'}
+    - {name: input_sha256_json, _: '"input_sha256":"([A-Za-z0-9_./-]+)"'}
+    - {name: precision_json, _: '"precision":"([A-Za-z0-9_./-]+)"'}
+    - {name: warmup_launches_json, type: int, _: '"warmup_launches":$jube_pat_int'}
+    - {name: sequence_index_json, type: int, _: '"sequence_index":$jube_pat_int'}
+    - {name: abba_block_json, type: int, _: '"abba_block":$jube_pat_int'}
+    - {name: abba_position_json, type: int, _: '"abba_position":$jube_pat_int'}
+    - {name: batch_launches_json, type: int, _: '"batch_launches":$jube_pat_int'}
+    - {name: batch_seconds_json, type: float, _: '"batch_seconds":$jube_pat_fp'}
+    - {name: batch_time_unit_json, _: '"batch_time_unit":"([A-Za-z0-9_./-]+)"'}
+    - {name: timing_method_json, _: '"timing_method":"([A-Za-z0-9_./-]+)"'}
+    - {name: validation_json, _: '"validation":(true|false)'}
+    - {name: validation_atol_json, type: float, _: '"validation_atol":$jube_pat_fp'}
+    - {name: validation_rtol_json, type: float, _: '"validation_rtol":$jube_pat_fp'}
+    - {name: source_commit_json, _: '"source_commit":"([A-Za-z0-9_./-]+)"'}
+    - {name: source_dirty_json, _: '"source_dirty":(true|false)'}
+    - {name: environment_manifest_json, _: '"environment_manifest":"([A-Za-z0-9_./-]+)"'}
+    - {name: environment_sha256_json, _: '"environment_sha256":"([A-Za-z0-9_./-]+)"'}
+
+step:
+  - name: prepare_fixtures
+    use: paths
+    do: >-
+      "$project_python" "$project_root/scripts/benchmark_schema.py"
+      emit-fixtures --output-dir "$jube_benchmark_rundir"
+  - name: select_record
+    depend: prepare_fixtures
+    use: [paths, fixture_indices]
+    do:
+      stdout: record.json
+      _: >-
+        "$project_python" "$project_root/scripts/benchmark_schema.py"
+        select-record "$jube_benchmark_rundir/raw/batches.jsonl"
+        --index "$fixture_index"
+
+analyser:
+  name: raw_batch_analysis
+  use: raw_batch_json_patterns
+  analyse:
+    step: select_record
+    file: record.json
+
+result:
+  use: raw_batch_analysis
+  table:
+    name: benchmark_batches
+    style: csv
+    sort: run_id_json,sequence_index_json
+    column:
+      - schema_version_json
+      - record_type_json
+      - run_id_json
+      - kernel_json
+      - implementation_json
+      - comparison_level_json
+      - variant_id_json
+      - input_id_json
+      - input_sha256_json
+      - precision_json
+      - warmup_launches_json
+      - sequence_index_json
+      - abba_block_json
+      - abba_position_json
+      - batch_launches_json
+      - batch_seconds_json
+      - batch_time_unit_json
+      - timing_method_json
+      - validation_json
+      - validation_atol_json
+      - validation_rtol_json
+      - source_commit_json
+      - source_dirty_json
+      - environment_manifest_json
+      - environment_sha256_json

@@ -24,6 +24,7 @@ Every authoritative result group must reference an environment manifest. Store m
 ```json
 {
   "schema_version": 1,
+  "manifest_status": "fixture, frozen, or run",
   "captured_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
   "platform": {
     "role": "fedora-cuda",
@@ -59,12 +60,14 @@ Every authoritative result group must reference an environment manifest. Store m
     "archive_url": "official release archive URL",
     "sha256": "archive checksum",
     "backends": ["Serial", "CUDA"],
-    "cuda_architecture": "89"
+    "cuda_architecture": "89",
+    "cuda_compilation_method": "Kokkos_ENABLE_COMPILE_AS_CMAKE_LANGUAGE=ON with NVCC"
   },
   "python": {
     "version": "exact Python version",
     "jube": "exact JUBE version",
-    "lock_file": "relative path to the recorded dependency lock file"
+    "lock_file": "relative path to the recorded dependency lock file",
+    "lock_sha256": "exact lock-file SHA-256"
   },
   "build": {
     "preset": "fedora-cuda",
@@ -91,7 +94,9 @@ Every authoritative result group must reference an environment manifest. Store m
 - Use relative repository paths for lock files and related evidence.
 - Manifests exclude usernames, home-directory paths, IP addresses, SSH aliases, access tokens, and private keys.
 - Authoritative measurements require `source.dirty` to be `false`; dirty-tree runs are development-only.
-- Record the manifest's SHA-256 checksum alongside the associated result summary.
+- Record the manifest's SHA-256 checksum alongside the associated result summary and the lock file's SHA-256 inside the manifest.
+- Use `manifest_status=frozen` for the clean-source pre-STREAM freeze, `run` for a result-group capture, and `fixture` only for synthetic tests.
+- Validate manifests with `python3 scripts/environment_manifest.py <path>`; add `--frozen` when checking the authoritative pre-STREAM freeze.
 - Manifests are immutable after a run; source or environment changes produce a new manifest.
 
 ## Documentation to complete during setup

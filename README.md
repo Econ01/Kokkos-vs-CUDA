@@ -8,7 +8,7 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 
 <!-- PROGRESS_DASHBOARD:START -->
 **Current focus:** Phase 6 — Pre-STREAM readiness gate<br>
-**Next milestone:** Finalize the benchmark protocol, freeze the Fedora environment, and authorize STREAM.
+**Next milestone:** Capture a clean-source Fedora manifest and complete the pre-STREAM readiness gate.
 [![Project pipeline progress: Phase 6 — Pre-STREAM readiness gate is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
 
 
@@ -23,7 +23,7 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 | 3 | CUDA and Nsight Compute | ✅ Complete | [CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md) |
 | 4 | Kokkos Serial and CUDA | ✅ Complete | [Serial and CUDA validation](docs/validation/phase-4-kokkos.md) |
 | 5 | JUBE workflow | ✅ Complete | [End-to-end smoke workflow](docs/validation/phase-5-jube.md) |
-| 6 | Pre-STREAM readiness gate | 🔄 In progress | Finalize protocol, schema, and Fedora environment freeze |
+| 6 | Pre-STREAM readiness gate | 🔄 In progress | Protocol/schema validated; clean Fedora environment freeze pending |
 
 ### Kernel progress
 
@@ -67,6 +67,7 @@ Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. T
 - [Phase 0 validation evidence](docs/validation/phase-0.md)
 - [Environment and version policy](docs/ENVIRONMENT.md)
 - [Benchmarking and reporting protocol](docs/BENCHMARK_PROTOCOL.md)
+- [Benchmark output schema](docs/BENCHMARK_SCHEMA.md)
 - [Nsight Compute profiling](docs/PROFILING.md)
 - [JUBE smoke workflow](benchmarks/jube/README.md)
 - [Fedora remote development](docs/REMOTE.md)

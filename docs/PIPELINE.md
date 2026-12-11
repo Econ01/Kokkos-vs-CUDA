@@ -160,18 +160,20 @@ Validation evidence: [JUBE and shared harness](validation/phase-5-jube.md) and [
 
 ## Phase 6 — Freeze protocol and authorize STREAM
 
-- [ ] Finalize [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md).
-- [ ] Use Release builds, identical compiler families, C++20, and `sm_89`.
-- [ ] Disable fast-math in baselines.
-- [ ] Exclude allocation, initialization, transfers, validation, and reporting from timed regions.
-- [ ] Use explicit CUDA synchronization/events and Kokkos fences.
-- [ ] Calibrate batching and freeze warm-up/measured counts for each configuration.
-- [ ] Interleave implementations, using ABBA ordering where practical.
-- [ ] Preserve raw batch timings and document derived per-launch values.
-- [ ] Require numerical validation before accepting timings.
-- [ ] Fix and test the output CSV/JSON schema through JUBE.
-- [ ] Fill `N = ___` variants and `P = ___` profiling runs before each kernel's Level 2 work.
-- [ ] Establish AC-power, idle-GPU, no-suspend, environment-recording, and clean-source requirements.
+- [x] Finalize [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md).
+- [x] Use Release builds, identical compiler families, C++20, and `sm_89`.
+- [x] Disable fast-math in baselines.
+- [x] Exclude allocation, initialization, transfers, validation, and reporting from timed regions.
+- [x] Use a common monotonic host clock with explicit CUDA synchronization and Kokkos fences.
+- [x] Freeze the pilot-based batching calibration procedure, 10 warm-up launches, and at least 30 measured batches; determine numeric launch counts after implementation and before authoritative measurements.
+- [x] Interleave implementations using recorded ABBA blocks.
+- [x] Preserve raw batch timings and document derived per-launch values.
+- [x] Require numerical validation before accepting timings.
+- [x] Fix and test the production raw-batch and summary CSV/JSON schemas through JUBE using synthetic fixtures ([schema](BENCHMARK_SCHEMA.md)).
+- [x] Freeze `N = 4` evaluated variants and `P = 2` profiling runs per implementation for each kernel's Level 2 work.
+- [x] Establish AC-power, idle-GPU, no-suspend, environment-recording, and clean-source requirements.
+
+Checkpoint evidence: [protocol and synthetic schema validation](validation/phase-6-protocol.md). The clean-source Fedora freeze remains pending.
 
 ### Pre-STREAM readiness gate
 

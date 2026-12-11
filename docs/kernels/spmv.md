@@ -27,8 +27,8 @@ Before implementation, record for every matrix:
 | Warm-up | Initial protocol default: 10 |
 | Measured iterations | At least 30, with calibrated batching |
 | Validation tolerance | To be fixed before implementation |
-| Level 2 variant budget `N` | `___` per implementation |
-| Level 2 profiling budget `P` | `___` per implementation |
+| Level 2 variant budget `N` | **4** evaluated variants beyond baseline per implementation |
+| Level 2 profiling budget `P` | **2** Nsight Compute runs per implementation |
 
 ## Level 1 baseline
 
