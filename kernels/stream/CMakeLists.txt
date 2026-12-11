@@ -19,3 +19,35 @@ if(KVC_ENABLE_CUDA)
         PROPERTIES LABELS "stream;cuda;correctness"
     )
 endif()
+
+add_executable(
+    stream_kokkos_baseline
+    kokkos/kokkos_baseline.cpp
+)
+
+target_link_libraries(
+    stream_kokkos_baseline
+    PRIVATE Kokkos::kokkos
+)
+
+if(KVC_ENABLE_CUDA)
+    set_source_files_properties(
+        kokkos/kokkos_baseline.cpp
+        PROPERTIES LANGUAGE CUDA
+    )
+
+    set_target_properties(
+        stream_kokkos_baseline
+        PROPERTIES CUDA_ARCHITECTURES 89
+    )
+endif()
+
+add_test(
+    NAME stream_kokkos_baseline
+    COMMAND stream_kokkos_baseline
+)
+
+set_tests_properties(
+    stream_kokkos_baseline
+    PROPERTIES LABELS "stream;kokkos;correctness"
+)
