@@ -17,16 +17,8 @@
       }
     },
     {
-      "name": "macos-serial",
-      "displayName": "macOS host-only development",
-      "inherits": "base",
-      "cacheVariables": {
-        "KVC_ENABLE_CUDA": "OFF"
-      }
-    },
-    {
       "name": "fedora-serial",
-      "displayName": "Fedora host-only development",
+      "displayName": "Fedora host-only Kokkos correctness",
       "inherits": "base",
       "cacheVariables": {
         "KVC_ENABLE_CUDA": "OFF"
@@ -44,10 +36,6 @@
   ],
   "buildPresets": [
     {
-      "name": "macos-serial",
-      "configurePreset": "macos-serial"
-    },
-    {
       "name": "fedora-serial",
       "configurePreset": "fedora-serial"
     },
@@ -57,13 +45,6 @@
     }
   ],
   "testPresets": [
-    {
-      "name": "macos-serial",
-      "configurePreset": "macos-serial",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
     {
       "name": "fedora-serial",
       "configurePreset": "fedora-serial",

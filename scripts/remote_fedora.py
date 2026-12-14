@@ -17,7 +17,11 @@ DEFAULT_TIMEOUT = 300
 CONFIG_KEYS = {"host", "remote_repo", "timeout"}
 DEFAULT_HOST = "fedora"
 PRESETS = ("fedora-cuda", "fedora-serial")
-RUN_TARGETS = ("cuda_smoke", "kokkos_smoke")
+RUN_TARGETS = (
+    "stream_cuda_baseline",
+    "stream_kokkos_baseline",
+    "stream_baseline_benchmark",
+)
 SSH_OPTIONS = [
     "-o",
     "BatchMode=yes",
@@ -308,7 +312,7 @@ def run(client, target, preset):
         raise ValueError(f"Unknown run target: {target}")
 
     commit = client.require_ready()
-    binary_path = f"build/{preset}/smoke/{target}"
+    binary_path = f"build/{preset}/kernels/stream/{target}"
     client.console.command(f"Running {target} on Fedora at {commit or '<commit>'}")
     client.remote_script(
         "set -euo pipefail\n"
@@ -406,7 +410,7 @@ def parse_args():
                 help="show output from passing and failing tests",
             )
 
-    run_parser = subparsers.add_parser("run", help="execute a smoke binary directly")
+    run_parser = subparsers.add_parser("run", help="execute a STREAM binary directly")
     run_parser.add_argument("--target", choices=RUN_TARGETS, required=True)
     run_parser.add_argument("--preset", choices=PRESETS, required=True)
 

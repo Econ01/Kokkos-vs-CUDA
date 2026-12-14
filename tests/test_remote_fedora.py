@@ -123,10 +123,11 @@ class RemoteClientTests(unittest.TestCase):
 
     def test_run_executes_requested_binary(self):
         runner = FakeRunner()
-        run(self.client(runner), "cuda_smoke", "fedora-cuda")
+        run(self.client(runner), "stream_cuda_baseline", "fedora-cuda")
         scripts = [kwargs["input"] for arguments, kwargs in runner.calls if kwargs.get("input")]
-        self.assertTrue(any("build/fedora-cuda/smoke/cuda_smoke" in script for script in scripts))
-        self.assertTrue(any("if [ ! -x build/fedora-cuda/smoke/cuda_smoke ]" in script for script in scripts))
+        binary = "build/fedora-cuda/kernels/stream/stream_cuda_baseline"
+        self.assertTrue(any(binary in script for script in scripts))
+        self.assertTrue(any(f"if [ ! -x {binary} ]" in script for script in scripts))
 
     def test_run_rejects_unknown_target(self):
         with self.assertRaises(ValueError):
@@ -135,7 +136,7 @@ class RemoteClientTests(unittest.TestCase):
     def test_run_dry_run_does_not_claim_success(self):
         output = io.StringIO()
         with redirect_stdout(output):
-            run(self.client(FakeRunner(), dry_run=True), "cuda_smoke", "fedora-cuda")
+            run(self.client(FakeRunner(), dry_run=True), "stream_cuda_baseline", "fedora-cuda")
         self.assertNotIn("completed successfully", output.getvalue())
 
     def test_verbose_test_appends_ctest_verbose(self):

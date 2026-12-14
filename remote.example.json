@@ -1,5 +1,5 @@
 {
-    "host": "host_name",
-    "remote_repo": "abolute_path_to_remote_repo",
+    "host": "fedora",
+    "remote_repo": "/absolute/path/to/Kokkos-vs-CUDA",
     "timeout": 300
 }
