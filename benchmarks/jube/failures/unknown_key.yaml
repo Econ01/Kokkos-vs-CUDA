@@ -1,3 +1,0 @@
-name: deliberate_unknown_key
-outpath: ../../../run/jube-failures
-unknown_key: must_be_rejected

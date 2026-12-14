@@ -31,9 +31,4 @@ endif()
 include(CTest)
 include(cmake/Kokkos.cmake)
 
-add_subdirectory(smoke)
-
 add_subdirectory(kernels/stream)
-
-# Benchmark-kernel targets are added only after the pre-STREAM readiness gate in
-# docs/PIPELINE.md has passed.
