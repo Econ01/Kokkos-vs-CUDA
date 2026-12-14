@@ -23,6 +23,7 @@ jube-debug.log
 
 # Nsight Compute reports can embed local paths; retain CSV/JSON exports
 *.ncu-rep
+*.ncu-repz
 
 # Other disposable run outputs
 run/

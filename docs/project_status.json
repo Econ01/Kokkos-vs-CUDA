@@ -7,43 +7,43 @@
       "number": 0,
       "name": "Repository foundation",
       "status": "complete",
-      "detail": "[Validation evidence](docs/validation/phase-0.md)"
+      "detail": "CMake, kernel, benchmark, script, and result structure"
     },
     {
       "number": 1,
-      "name": "macOS host environment",
+      "name": "Kokkos and JUBE foundation",
       "status": "complete",
-      "detail": "[Kokkos evidence](docs/validation/phase-1-kokkos.md) and [JUBE evidence](docs/validation/phase-1-jube.md)"
+      "detail": "Pinned Kokkos 5.2.2 and JUBE 2.7.1"
     },
     {
       "number": 2,
       "name": "Fedora base and NVIDIA driver",
       "status": "complete",
-      "detail": "Fedora post-install setup"
+      "detail": "[Fedora environment](docs/ENVIRONMENT.md); optional remote client utility retained"
     },
     {
       "number": 3,
       "name": "CUDA and Nsight Compute",
       "status": "complete",
-      "detail": "[CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md)"
+      "detail": "Native CUDA execution and hardware counters checked during initial setup"
     },
     {
       "number": 4,
       "name": "Kokkos Serial and CUDA",
       "status": "complete",
-      "detail": "[Serial and CUDA validation](docs/validation/phase-4-kokkos.md)"
+      "detail": "Serial and CUDA backends target the intended host and ADA89 device"
     },
     {
       "number": 5,
-      "name": "JUBE workflow",
+      "name": "JUBE preparation",
       "status": "complete",
-      "detail": "[End-to-end smoke workflow](docs/validation/phase-5-jube.md)"
+      "detail": "Pinned JUBE 2.7.1; real benchmark configurations belong to each kernel phase"
     },
     {
       "number": 6,
-      "name": "Pre-STREAM readiness gate",
+      "name": "Protocol and environment freeze",
       "status": "complete",
-      "detail": "[Frozen environment and readiness](docs/validation/phase-6-readiness.md)"
+      "detail": "Protocol and current Fedora/CUDA environment validated"
     }
   ],
   "kernels": [

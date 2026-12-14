@@ -1,6 +1,6 @@
 # From STREAM to SpMV: Kokkos vs. native CUDA
 
-This project compares Kokkos and native CUDA implementations of STREAM Triad, a 3D seven-point stencil, and CSR SpMV. Each kernel has an equivalent baseline level and a separately tuned level with a documented, equal variant budget.
+This project compares Kokkos and native CUDA implementations of STREAM Triad, a 3D seven-point stencil, and CSR SpMV. Each kernel has an equivalent FP64 baseline and a separately tuned level with an equal, documented variant budget.
 
 **Research question:** How much native-CUDA performance does Kokkos retain before and after both versions are tuned?
 
@@ -17,13 +17,13 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 
 | Phase | Milestone | Status | Evidence or next step |
 | --- | --- | --- | --- |
-| 0 | Repository foundation | ✅ Complete | [Validation evidence](docs/validation/phase-0.md) |
-| 1 | macOS host environment | ✅ Complete | [Kokkos evidence](docs/validation/phase-1-kokkos.md) and [JUBE evidence](docs/validation/phase-1-jube.md) |
-| 2 | Fedora base and NVIDIA driver | ✅ Complete | Fedora post-install setup |
-| 3 | CUDA and Nsight Compute | ✅ Complete | [CUDA evidence](docs/validation/phase-3-cuda.md) and [Nsight Compute evidence](docs/validation/phase-3-nsight-compute.md) |
-| 4 | Kokkos Serial and CUDA | ✅ Complete | [Serial and CUDA validation](docs/validation/phase-4-kokkos.md) |
-| 5 | JUBE workflow | ✅ Complete | [End-to-end smoke workflow](docs/validation/phase-5-jube.md) |
-| 6 | Pre-STREAM readiness gate | ✅ Complete | [Frozen environment and readiness](docs/validation/phase-6-readiness.md) |
+| 0 | Repository foundation | ✅ Complete | CMake, kernel, benchmark, script, and result structure |
+| 1 | Kokkos and JUBE foundation | ✅ Complete | Pinned Kokkos 5.2.2 and JUBE 2.7.1 |
+| 2 | Fedora base and NVIDIA driver | ✅ Complete | [Fedora environment](docs/ENVIRONMENT.md); optional remote client utility retained |
+| 3 | CUDA and Nsight Compute | ✅ Complete | Native CUDA execution and hardware counters checked during initial setup |
+| 4 | Kokkos Serial and CUDA | ✅ Complete | Serial and CUDA backends target the intended host and ADA89 device |
+| 5 | JUBE preparation | ✅ Complete | Pinned JUBE 2.7.1; real benchmark configurations belong to each kernel phase |
+| 6 | Protocol and environment freeze | ✅ Complete | Protocol and current Fedora/CUDA environment validated |
 
 ### Kernel progress
 
@@ -37,53 +37,74 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 **Final cross-kernel analysis:** ⬜ Not started
 <!-- PROGRESS_DASHBOARD:END -->
 
-The authoritative checklist is [docs/PIPELINE.md](docs/PIPELINE.md). No benchmark-kernel implementation begins until its pre-STREAM gate passes.
+The working checklist is [docs/PIPELINE.md](docs/PIPELINE.md).
 
-> **Current environment caveat:** The intentional update to NVCC 13.5.79 and Nsight Compute 2026.4.1.0 is under revalidation, and an NVIDIA loaded-driver/userspace mismatch must be resolved. The original pre-STREAM manifest is historical evidence only for its recorded toolchain. Do not begin authoritative measurements until the [Phase 7 environment-transition checks](docs/validation/phase-7-stream-baseline.md) pass and a new manifest is captured.
+## Systems
 
-## Execution model
+- **Fedora 45 laptop:** the only build, correctness, profiling, and benchmark target.
+- **GPU:** RTX 4080 Laptop, 12 GB VRAM, compute capability 8.9 (`sm_89`).
+- **macOS:** optional SSH client only. `scripts/remote_fedora.py` can synchronize and operate the Fedora checkout; macOS is not a CMake or benchmark target.
 
-| System | Role |
-| --- | --- |
-| Fedora 45 laptop | Primary development, authoritative CUDA/Kokkos builds, Nsight Compute profiling, JUBE benchmarks, and performance results |
-| M4 MacBook Air | Secondary host-only development, Kokkos Serial correctness smoke tests, and JUBE smoke tests only |
-| RTX 4080 Laptop GPU | 12 GB VRAM, compute capability 8.9 (`sm_89`) |
+## Build and test
 
-Development runs directly on Fedora. When working from macOS, the machines synchronize through Git and key-based SSH. macOS timings never enter GPU comparison tables.
-
-## Build scaffold
-
-Requirements are CMake 3.25 or newer, Ninja, and a C++20 compiler. Every preset uses the pinned Kokkos 5.2.2 release through `FetchContent`; the Serial presets build the host-only smoke test, while `fedora-cuda` builds Kokkos Serial/CUDA and native CUDA smoke tests.
+Requirements are CMake 3.25+, Ninja, a C++20 compiler, and the current CUDA toolchain. Kokkos 5.2.2 is pinned through `FetchContent`.
 
 ```bash
-cmake --preset macos-serial
-cmake --build --preset macos-serial
-ctest --preset macos-serial
-```
-
-Available preset names are `macos-serial`, `fedora-serial`, and `fedora-cuda`. The Fedora presets are validated for their respective smoke configurations; Fedora CUDA uses CMake's CUDA language support with NVCC and targets Ada 89. Phase 7 adds the `stream_cuda_baseline` and `stream_kokkos_baseline` correctness targets plus the `stream_baseline_benchmark` combined-driver target under development. The driver currently checks joint CUDA/Kokkos lifecycle behavior only and produces no performance results. Machine-specific overrides use an untracked `CMakeUserPresets.json`.
-
-Build and run the STREAM small-input correctness targets with:
-
-```bash
-cmake --build --preset fedora-cuda \
-  --target stream_cuda_baseline stream_kokkos_baseline
+cmake --preset fedora-cuda
+cmake --build --preset fedora-cuda
 ctest --preset fedora-cuda --output-on-failure
 ```
 
-The frozen inputs, tolerances, correctness evidence, and current environment-transition caveats are documented in the [STREAM experiment card](docs/kernels/stream.md).
+A host-only Kokkos Serial correctness build is also available:
+
+```bash
+cmake --preset fedora-serial
+cmake --build --preset fedora-serial
+ctest --preset fedora-serial --output-on-failure
+```
+
+Serial results are correctness evidence only. Its timings are not part of the GPU comparison.
+
+### STREAM targets
+
+- `stream_cuda_baseline`: native CUDA correctness at small and odd sizes.
+- `stream_kokkos_baseline`: equivalent Kokkos correctness with Serial or CUDA.
+- `stream_baseline_benchmark`: combined CUDA/Kokkos driver under development; currently a lifecycle check only.
+
+The frozen input recipe, tolerances, validation evidence, and target-specific commands are in [kernels/stream/README.md](kernels/stream/README.md). No performance results have been accepted.
+
+## Python and JUBE
+
+Create the Fedora environment from the pinned lock file when needed:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements/fedora-lock.txt
+```
+
+JUBE 2.7.1 will run each real benchmark configuration. The old smoke-only JUBE and synthetic-schema workflows were removed; a reduced STREAM workflow is part of the current phase.
+
+## Results
+
+Each accepted run should be small and self-describing:
+
+```text
+results/<kernel>/<run-id>/
+  metadata.json       Inputs, validation, source, and environment provenance
+  batches.csv         Raw measured batch durations
+  summary.csv         Reproducible statistics and derived metrics
+  plots/              Generated plots
+  profiles/           Selected profiler exports
+  README.md           Exact commands and any deviations
+```
+
+Dirty-tree results, failed validation, and profiler durations are development evidence only. See [the protocol](docs/PROTOCOL.md) for timing, ABBA ordering, tuning budgets, and raw-field definitions.
 
 ## Documentation
 
-- [Detailed project pipeline](docs/PIPELINE.md)
-- [Phase 0 validation evidence](docs/validation/phase-0.md)
-- [Environment and version policy](docs/ENVIRONMENT.md)
-- [Benchmarking and reporting protocol](docs/BENCHMARK_PROTOCOL.md)
-- [Benchmark output schema](docs/BENCHMARK_SCHEMA.md)
+- [Project pipeline](docs/PIPELINE.md)
+- [Benchmark protocol and output format](docs/PROTOCOL.md)
+- [Fedora environment](docs/ENVIRONMENT.md)
 - [Nsight Compute profiling](docs/PROFILING.md)
-- [JUBE smoke workflow](benchmarks/jube/README.md)
-- [Fedora remote development](docs/REMOTE.md)
-- Kernel experiment cards:
-  - [STREAM Triad](docs/kernels/stream.md)
-  - [Seven-point stencil](docs/kernels/stencil.md)
-  - [CSR SpMV](docs/kernels/spmv.md)
+- [Optional remote Fedora utility](docs/REMOTE.md)
+- [STREAM experiment](kernels/stream/README.md)
