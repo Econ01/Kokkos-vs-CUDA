@@ -18,6 +18,7 @@ Validated on **2026-12-14** with clean Fedora Serial/CUDA builds, STREAM correct
 | Kokkos | 5.2.2; pinned archive and SHA-256 in `cmake/Kokkos.cmake` |
 | CUDA compilation | CMake CUDA language with NVCC, not `nvcc_wrapper` |
 | Python / JUBE | 3.15.2 / 2.7.1; exact dependencies in `requirements/fedora-lock.txt` |
+| Plotting | Plotform 0.1.0 with Matplotlib 3.11.2 |
 | Build | Release, C++20, `sm_89`, no baseline fast-math |
 
 CUDA packages use NVIDIA's `fedora44` repository on Fedora 45, and driver packages come from RPM Fusion. Fedora 45 is not an NVIDIA-qualified OS for this stack; this is a declared compatibility choice.

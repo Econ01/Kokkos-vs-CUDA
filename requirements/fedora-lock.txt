@@ -8,6 +8,7 @@ numpy==2.5.4
 packaging==26.3
 pandas==3.1.1
 pillow==13.0.0
+plotform==0.1.0
 pyparsing==3.3.3
 python-dateutil==4.0.0
 PyYAML==6.0.3

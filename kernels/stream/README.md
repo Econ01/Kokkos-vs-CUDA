@@ -1,6 +1,6 @@
 # STREAM Triad
 
-**Status:** Equivalent native CUDA and Kokkos baselines pass development correctness checks. The combined measurement driver is under development; no performance result has been accepted.
+**Status:** Equivalent native CUDA and Kokkos baselines pass development correctness checks. The combined driver, analysis, and plotting tools produce development results; no performance result has been curated under `results/`.
 
 ## Operation
 
@@ -19,7 +19,7 @@ STREAM is a regular, memory-bound baseline. Each FP64 element reads `a` and `b` 
 | Input `b` | `2.0 + (i % 7) / 7.0` |
 | Initial `c` | `-1.0` |
 | Correctness sizes | `1`, `31`, `257`, `1027` |
-| Performance sizes | `2^24`, `2^26` |
+| Performance sizes | `2^24`, `2^26`, `2^27` |
 | Validation | Every element: `|actual-expected| <= 1e-12 + 1e-12*|expected|` |
 | Warm-up / measurement | 10 launches / at least 30 measured batches per implementation |
 | Tuning / profiling budget | 4 evaluated variants / 2 Nsight Compute runs per implementation |
@@ -33,7 +33,7 @@ STREAM is a regular, memory-bound baseline. Each FP64 element reads `a` and `b` 
 - Both use contiguous arrays, identical inputs, and no fast-math or model-specific optimization.
 - Kokkos Serial is a host correctness aid only and is not included in GPU performance tables.
 
-Development validation passed for all correctness sizes with both models and both Kokkos backends. Native CUDA and Kokkos CUDA also passed `2^24` and `2^26`. CTest process durations are not kernel timings.
+Development validation passed for all correctness sizes with both models and both Kokkos backends. Native CUDA and Kokkos CUDA also passed `2^24`, `2^26`, and `2^27`. CTest process durations are not kernel timings.
 
 ## Build and test
 
@@ -47,18 +47,32 @@ ctest --preset fedora-serial --output-on-failure
 ctest --preset fedora-cuda --output-on-failure
 ```
 
-The combined driver skeleton can be checked with:
+Build and run the combined driver for one input:
 
 ```bash
 cmake --build --preset fedora-cuda --target stream_baseline_benchmark
-./build/fedora-cuda/kernels/stream/stream_baseline_benchmark
+./build/fedora-cuda/kernels/stream/stream_baseline_benchmark n2p24
 ```
 
-The combined driver currently checks joint CUDA/Kokkos initialization and finalization only. It does not yet time kernels or write result records.
+The driver validates both models, performs warm-up and pilot calibration, measures 15 ABBA blocks without live terminal output, and writes `batches.csv` and `metadata.json` beneath `run/stream-baseline/`. Use `--verbose` for full Kokkos configuration and raw pilot values.
 
-## Measurement and tuning
+## Analysis and plotting
 
-The completed driver will implement the warm-up, pilot calibration, ABBA ordering, validation, raw CSV, and metadata rules in [the benchmark protocol](../../docs/PROTOCOL.md). A real JUBE configuration and analysis commands will be added with it.
+Analyze every complete run and generate the combined figure with automatic discovery:
+
+```bash
+python3 scripts/analyze_stream.py
+python3 scripts/plot_stream.py
+```
+
+Select only specific inputs with:
+
+```bash
+python3 scripts/analyze_stream.py --inputs n2p24 n2p27
+python3 scripts/plot_stream.py --inputs n2p24 n2p27
+```
+
+Both commands also accept explicit run-directory paths. The analyzer writes `summary.csv` in each run directory. The plotter writes `stream-baseline-bandwidth.png` and `stream-baseline-relative-performance.png` at 800 DPI beneath the discovery root by default; use `--output-dir` to choose another destination. Statistics and output fields follow [the benchmark protocol](../../docs/PROTOCOL.md).
 
 No tuning variant has been evaluated. For each future variant, record its ID, model, hypothesis, source change, correctness evidence, timing/profile evidence, and accept/reject decision.
 

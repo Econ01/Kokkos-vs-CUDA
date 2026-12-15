@@ -50,12 +50,12 @@ Use [the STREAM README](../kernels/stream/README.md) for inputs and commands.
 
 ### Measurements
 
-- [ ] Implement 10 warm-up launches per implementation.
-- [ ] Run five interleaved single-launch pilots per implementation and freeze a common batch launch count.
-- [ ] Record at least 30 measured batches per implementation in ABBA order.
-- [ ] Emit the simple raw CSV and run metadata defined in [PROTOCOL.md](PROTOCOL.md).
-- [ ] Add the real JUBE configuration and reduced reproduction run.
-- [ ] Generate median, IQR, effective bandwidth, runtime ratio, and `E_Kokkos` tables and plots.
+- [x] Implement 10 warm-up launches per implementation.
+- [x] Run five interleaved single-launch pilots per implementation and freeze a common batch launch count.
+- [x] Record at least 30 measured batches per implementation in ABBA order.
+- [x] Emit the simple raw CSV and run metadata defined in [PROTOCOL.md](PROTOCOL.md).
+- [x] Add the real JUBE configuration and reduced reproduction run.
+- [x] Generate median, IQR, effective bandwidth, runtime ratio, and `E_Kokkos` tables and plots.
 - [ ] Preserve validated baseline raw results and environment/source provenance.
 
 ### Tuning and completion

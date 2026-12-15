@@ -8,7 +8,7 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 
 <!-- PROGRESS_DASHBOARD:START -->
 **Current focus:** Phase 7 — STREAM Triad<br>
-**Next milestone:** Implement and validate the combined STREAM baseline measurement driver.
+**Next milestone:** Add isolated JUBE runs and curate the STREAM baseline results.
 [![Project pipeline progress: Phase 7 — STREAM Triad is in progress](docs/assets/project-progress.svg)](docs/PIPELINE.md)
 
 
@@ -29,7 +29,7 @@ This project compares Kokkos and native CUDA implementations of STREAM Triad, a 
 
 | Kernel | Baseline | Tuned | Analysis | Overall status |
 | --- | --- | --- | --- | --- |
-| STREAM Triad | 🔄 | ⬜ | ⬜ | Equivalent baselines are correctness-tested; combined measurement driver in progress |
+| STREAM Triad | 🔄 | ⬜ | ⬜ | Development baseline measurements and analysis work; JUBE isolation and curated provenance remain |
 | Seven-point stencil | ⬜ | ⬜ | ⬜ | Not started; follows STREAM |
 | CSR SpMV | ⬜ | ⬜ | ⬜ | Not started; follows stencil |
 
